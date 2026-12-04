@@ -28,14 +28,28 @@ export const usePlanStore = defineStore(
     )
 
     function setTarget(itemId: string, rate?: number): void {
+      // Imports belong to one production line, so a new target starts clean.
+      if (itemId !== targetItemId.value) {
+        settings.value = { ...settings.value, importedItems: [] }
+      }
       targetItemId.value = itemId
       if (rate !== undefined) {
         ratePerMinute.value = rate
       }
     }
 
+    /** Back to the default machines; the list of imported items is kept. */
     function resetSettings(): void {
-      settings.value = { ...settingsStore.planDefaults }
+      settings.value = { ...settingsStore.planDefaults, importedItems: settings.value.importedItems }
+    }
+
+    /** Switches an item between "craft it here" and "bring it in ready-made". */
+    function toggleImport(itemId: string): void {
+      const imported = settings.value.importedItems
+      settings.value = {
+        ...settings.value,
+        importedItems: imported.includes(itemId) ? imported.filter((id) => id !== itemId) : [...imported, itemId],
+      }
     }
 
     /** Saves the current plan and returns it, or null when it is not valid. */
@@ -48,7 +62,7 @@ export const usePlanStore = defineStore(
         name: name.trim(),
         targetItemId: targetItemId.value,
         ratePerMinute: ratePerMinute.value,
-        settings: { ...settings.value },
+        settings: { ...settings.value, importedItems: [...settings.value.importedItems] },
         createdAt: new Date().toISOString(),
       }
       savedPlans.value.push(plan)
@@ -74,7 +88,7 @@ export const usePlanStore = defineStore(
       }
       targetItemId.value = plan.targetItemId
       ratePerMinute.value = plan.ratePerMinute
-      settings.value = { ...plan.settings }
+      settings.value = { ...plan.settings, importedItems: [...plan.settings.importedItems] }
       return true
     }
 
@@ -97,6 +111,7 @@ export const usePlanStore = defineStore(
       recentPlans,
       setTarget,
       resetSettings,
+      toggleImport,
       savePlan,
       renamePlan,
       deletePlan,
@@ -106,5 +121,18 @@ export const usePlanStore = defineStore(
     }
   },
   // Computed values are never persisted; `pick` lists the state worth keeping.
-  { persist: { pick: ['targetItemId', 'ratePerMinute', 'settings', 'savedPlans'] } },
+  {
+    persist: {
+      pick: ['targetItemId', 'ratePerMinute', 'settings', 'savedPlans'],
+      // Plans saved by an older version lack the newer settings; fill them in.
+      afterHydrate: ({ store }) => {
+        const defaults = useSettingsStore().planDefaults
+        store.settings = { ...defaults, ...store.settings }
+        store.savedPlans = (store.savedPlans as SavedPlan[]).map((plan) => ({
+          ...plan,
+          settings: { ...defaults, ...plan.settings },
+        }))
+      },
+    },
+  },
 )

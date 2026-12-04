@@ -1,7 +1,18 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
-import type { AssemblerTier, BeltTier, LocaleCode, ModuleType, PlanSettings, ThemeName } from '@/types'
+import type {
+  AssemblerTier,
+  BeltTier,
+  FurnaceTier,
+  LocaleCode,
+  ModuleType,
+  PlanSettings,
+  TableColumn,
+  ThemeName,
+} from '@/types'
+
+export const ALL_TABLE_COLUMNS: TableColumn[] = ['power', 'belts', 'pollution']
 
 // User preferences. `persist: true` keeps them in localStorage, so they
 // survive a page reload.
@@ -9,20 +20,27 @@ export const useSettingsStore = defineStore(
   'settings',
   () => {
     const assemblerTier = ref<AssemblerTier>(2)
+    const furnaceTier = ref<FurnaceTier>('electric')
     const beltTier = ref<BeltTier>('yellow')
     const moduleType = ref<ModuleType>('none')
     const theme = ref<ThemeName>('dark')
     const locale = ref<LocaleCode>(DEFAULT_LOCALE)
+    /** Optional columns shown in the production table. */
+    const visibleColumns = ref<TableColumn[]>([...ALL_TABLE_COLUMNS])
 
     /** Defaults for a new plan, as one object. Writable so forms can v-model it. */
     const planDefaults = computed<PlanSettings>({
       get: () => ({
         assemblerTier: assemblerTier.value,
+        furnaceTier: furnaceTier.value,
         beltTier: beltTier.value,
         moduleType: moduleType.value,
+        // A new plan crafts everything; imports are chosen per plan.
+        importedItems: [],
       }),
       set: (value) => {
         assemblerTier.value = value.assemblerTier
+        furnaceTier.value = value.furnaceTier
         beltTier.value = value.beltTier
         moduleType.value = value.moduleType
       },
@@ -30,13 +48,15 @@ export const useSettingsStore = defineStore(
 
     function reset(): void {
       assemblerTier.value = 2
+      furnaceTier.value = 'electric'
       beltTier.value = 'yellow'
       moduleType.value = 'none'
       theme.value = 'dark'
       locale.value = DEFAULT_LOCALE
+      visibleColumns.value = [...ALL_TABLE_COLUMNS]
     }
 
-    return { assemblerTier, beltTier, moduleType, theme, locale, planDefaults, reset }
+    return { assemblerTier, furnaceTier, beltTier, moduleType, theme, locale, visibleColumns, planDefaults, reset }
   },
   { persist: true },
 )
