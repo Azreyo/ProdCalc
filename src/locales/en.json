@@ -22,7 +22,9 @@
     "open": "Open",
     "perMinute": "{value} / min",
     "search": "Search",
-    "none": "None"
+    "none": "None",
+    "close": "Close",
+    "all": "All"
   },
   "language": {
     "label": "Language",
@@ -98,5 +100,98 @@
     "basic-oil-processing": "Basic oil processing",
     "advanced-oil-processing": "Advanced oil processing",
     "heavy-oil-cracking": "Heavy oil cracking"
+  },
+  "machineType": {
+    "assembler": "Assembling machine",
+    "furnace": "Furnace",
+    "chemical-plant": "Chemical plant",
+    "oil-refinery": "Oil refinery"
+  },
+  "category": {
+    "raw": "Raw resources",
+    "fluid": "Fluids",
+    "intermediate": "Intermediates",
+    "science": "Science",
+    "logistics": "Logistics",
+    "production": "Production"
+  },
+  "belt": {
+    "yellow": "Yellow belt",
+    "red": "Red belt",
+    "blue": "Blue belt"
+  },
+  "module": {
+    "none": "No modules",
+    "speed": "Speed modules",
+    "productivity": "Productivity modules"
+  },
+  "planSettings": {
+    "assembler": "Assembling machine",
+    "assemblerTier": "Assembling machine {tier}",
+    "belt": "Belt type",
+    "modules": "Modules"
+  },
+  "itemSelector": {
+    "label": "Product"
+  },
+  "recipe": {
+    "ingredients": "Inputs",
+    "products": "Outputs",
+    "time": "{value} s",
+    "craftTime": "Crafting time",
+    "calculate": "Calculate production"
+  },
+  "table": {
+    "title": "Production steps",
+    "item": "Item",
+    "rate": "Per minute",
+    "machines": "Machines",
+    "power": "Power",
+    "belts": "Belts",
+    "pipe": "pipe"
+  },
+  "summary": {
+    "title": "Summary",
+    "machines": "Machines in total",
+    "power": "Electricity",
+    "belts": "Belts for raw resources",
+    "rawInputs": "Raw resources per minute",
+    "buildCost": "Build cost",
+    "buildItems": "What to build",
+    "buildRaw": "Resources for the build",
+    "buildNote": "Estimate: whole machines and {tiles} belt tiles for every belt needed",
+    "warnings": {
+      "cycle": "The recipe for {item} forms a cycle, so it is counted as a raw resource",
+      "unknown-item": "Item {item} has no recipe"
+    }
+  },
+  "planCard": {
+    "rate": "{rate} / min",
+    "created": "Saved {date}",
+    "compare": "Compare",
+    "machines": "Machines: {count}",
+    "open": "Open in calculator",
+    "renameLabel": "Rename plan {name}",
+    "deleteLabel": "Delete plan {name}"
+  },
+  "planName": {
+    "label": "Plan name",
+    "required": "Enter a plan name",
+    "tooLong": "The name can have at most {max} characters"
+  },
+  "comparison": {
+    "title": "Plan comparison",
+    "metric": "Metric",
+    "difference": "Difference of B to A",
+    "machines": "Machines",
+    "power": "Electricity",
+    "belts": "Belts for raw resources",
+    "buildCost": "Resources for the build",
+    "less": "less",
+    "more": "more",
+    "same": "same",
+    "planA": "Plan A",
+    "planB": "Plan B",
+    "steps": "Production steps of plan {name}"
   }
 }

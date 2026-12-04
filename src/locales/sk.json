@@ -22,7 +22,9 @@
     "open": "Otvoriť",
     "perMinute": "{value} / min",
     "search": "Hľadať",
-    "none": "Žiadne"
+    "none": "Žiadne",
+    "close": "Zavrieť",
+    "all": "Všetko"
   },
   "language": {
     "label": "Jazyk",
@@ -98,5 +100,98 @@
     "basic-oil-processing": "Základné spracovanie ropy",
     "advanced-oil-processing": "Pokročilé spracovanie ropy",
     "heavy-oil-cracking": "Krakovanie ťažkého oleja"
+  },
+  "machineType": {
+    "assembler": "Montážny stroj",
+    "furnace": "Pec",
+    "chemical-plant": "Chemická továreň",
+    "oil-refinery": "Rafinéria"
+  },
+  "category": {
+    "raw": "Suroviny",
+    "fluid": "Tekutiny",
+    "intermediate": "Medziprodukty",
+    "science": "Veda",
+    "logistics": "Logistika",
+    "production": "Výroba"
+  },
+  "belt": {
+    "yellow": "Žltý pás",
+    "red": "Červený pás",
+    "blue": "Modrý pás"
+  },
+  "module": {
+    "none": "Bez modulov",
+    "speed": "Moduly rýchlosti",
+    "productivity": "Moduly produktivity"
+  },
+  "planSettings": {
+    "assembler": "Montážny stroj",
+    "assemblerTier": "Montážny stroj {tier}",
+    "belt": "Typ pásu",
+    "modules": "Moduly"
+  },
+  "itemSelector": {
+    "label": "Produkt"
+  },
+  "recipe": {
+    "ingredients": "Vstupy",
+    "products": "Výstupy",
+    "time": "{value} s",
+    "craftTime": "Čas výroby",
+    "calculate": "Vypočítať výrobu"
+  },
+  "table": {
+    "title": "Výrobné kroky",
+    "item": "Položka",
+    "rate": "Za minútu",
+    "machines": "Stroje",
+    "power": "Príkon",
+    "belts": "Pásy",
+    "pipe": "potrubie"
+  },
+  "summary": {
+    "title": "Súhrn",
+    "machines": "Stroje spolu",
+    "power": "Elektrina",
+    "belts": "Pásy na suroviny",
+    "rawInputs": "Suroviny za minútu",
+    "buildCost": "Náklady na výstavbu",
+    "buildItems": "Čo treba postaviť",
+    "buildRaw": "Suroviny na výstavbu",
+    "buildNote": "Odhad: celé stroje a {tiles} dielikov pásu na každý potrebný pás",
+    "warnings": {
+      "cycle": "Recept pre položku {item} tvorí cyklus, preto sa počíta ako surovina",
+      "unknown-item": "Položka {item} nemá recept"
+    }
+  },
+  "planCard": {
+    "rate": "{rate} / min",
+    "created": "Uložené {date}",
+    "compare": "Porovnať",
+    "machines": "Stroje: {count}",
+    "open": "Otvoriť v kalkulátore",
+    "renameLabel": "Premenovať plán {name}",
+    "deleteLabel": "Zmazať plán {name}"
+  },
+  "planName": {
+    "label": "Názov plánu",
+    "required": "Zadaj názov plánu",
+    "tooLong": "Názov môže mať najviac {max} znakov"
+  },
+  "comparison": {
+    "title": "Porovnanie plánov",
+    "metric": "Ukazovateľ",
+    "difference": "Rozdiel B oproti A",
+    "machines": "Stroje",
+    "power": "Elektrina",
+    "belts": "Pásy na suroviny",
+    "buildCost": "Suroviny na výstavbu",
+    "less": "menej",
+    "more": "viac",
+    "same": "rovnako",
+    "planA": "Plán A",
+    "planB": "Plán B",
+    "steps": "Výrobné kroky plánu {name}"
   }
 }
