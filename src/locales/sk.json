@@ -34,7 +34,8 @@
   "theme": {
     "label": "Téma",
     "light": "Svetlá",
-    "dark": "Tmavá"
+    "dark": "Tmavá",
+    "darkMode": "Tmavá téma"
   },
   "items": {
     "iron-ore": "Železná ruda",
@@ -193,5 +194,89 @@
     "planA": "Plán A",
     "planB": "Plán B",
     "steps": "Výrobné kroky plánu {name}"
+  },
+  "pages": {
+    "home": {
+      "title": "Kalkulátor výroby pre Factorio",
+      "intro": "Vyber produkt a rýchlosť. ProdCalc prejde celý strom receptov a povie, koľko strojov, pásov, surovín a elektriny linka potrebuje.",
+      "quickStart": "Rýchly štart",
+      "rate": "Rýchlosť za minútu",
+      "calculate": "Vypočítať",
+      "presets": "Časté ciele",
+      "recent": "Posledné plány",
+      "noPlansTitle": "Zatiaľ žiadne plány",
+      "noPlansText": "Vypočítaj výrobu v kalkulátore a ulož ju ako plán",
+      "allPlans": "Všetky plány",
+      "itemRequired": "Vyber produkt"
+    },
+    "calculator": {
+      "title": "Kalkulátor",
+      "subtitle": "Výsledok sa prepočíta pri každej zmene",
+      "target": "Cieľ výroby",
+      "rate": "Rýchlosť za minútu",
+      "rateError": "Zadaj číslo väčšie ako 0 a najviac {max}",
+      "settings": "Nastavenia plánu",
+      "useDefaults": "Použiť predvolené",
+      "savePlan": "Uložiť plán",
+      "saved": "Plán uložený",
+      "emptyTitle": "Vyber produkt",
+      "emptyText": "Vyber, čo chceš vyrábať, a zadaj rýchlosť za minútu",
+      "invalidTitle": "Neplatná rýchlosť",
+      "defaultName": "{item} {rate}/min"
+    },
+    "catalog": {
+      "title": "Katalóg receptov",
+      "subtitle": "Všetky položky a recepty, s ktorými kalkulátor počíta",
+      "count": "Položky: {count}",
+      "category": "Kategória",
+      "emptyTitle": "Nič sa nenašlo",
+      "emptyText": "Skús iný názov alebo kategóriu",
+      "clear": "Zrušiť filter",
+      "rawNote": "Surovina, nemá recept"
+    },
+    "item": {
+      "title": "Detail položky",
+      "recipe": "Recept",
+      "rawNote": "Toto je surovina. Nevyrába sa, ťaží sa alebo čerpá",
+      "usedIn": "Kde sa používa",
+      "notUsed": "Nepoužíva sa v žiadnom recepte",
+      "madeFrom": "Suroviny na {rate} / min",
+      "notFoundTitle": "Položka neexistuje",
+      "notFoundText": "Položku s označením {id} nepoznáme",
+      "backToCatalog": "Späť do katalógu",
+      "calculate": "Vypočítať výrobu"
+    },
+    "plans": {
+      "title": "Uložené plány",
+      "subtitle": "Označ dva plány a porovnaj ich vedľa seba",
+      "search": "Hľadať plán",
+      "emptyTitle": "Zatiaľ žiadne plány",
+      "emptyText": "Plán uložíš v kalkulátore tlačidlom Uložiť plán",
+      "toCalculator": "Otvoriť kalkulátor",
+      "noMatchTitle": "Žiadny plán nezodpovedá hľadaniu",
+      "compareSelected": "Vybrané na porovnanie: {count} z 2",
+      "compareHint": "Vyber ešte jeden plán",
+      "clearSelection": "Zrušiť výber",
+      "deleteTitle": "Zmazať plán",
+      "deleteText": "Plán {name} sa natrvalo zmaže",
+      "renameTitle": "Premenovať plán",
+      "deleted": "Plán zmazaný",
+      "renamed": "Plán premenovaný"
+    },
+    "settings": {
+      "title": "Nastavenia",
+      "defaults": "Predvolené nastavenia plánu",
+      "defaultsHint": "Použijú sa pre každý nový plán",
+      "appearance": "Vzhľad a jazyk",
+      "reset": "Obnoviť predvolené",
+      "resetTitle": "Obnoviť nastavenia",
+      "resetText": "Nastavenia sa vrátia na pôvodné hodnoty. Uložené plány ostanú",
+      "resetDone": "Nastavenia obnovené"
+    },
+    "notFound": {
+      "title": "Stránka sa nenašla",
+      "text": "Adresa neexistuje alebo sa zmenila",
+      "home": "Späť domov"
+    }
   }
 }

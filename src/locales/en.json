@@ -34,7 +34,8 @@
   "theme": {
     "label": "Theme",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "darkMode": "Dark theme"
   },
   "items": {
     "iron-ore": "Iron ore",
@@ -193,5 +194,89 @@
     "planA": "Plan A",
     "planB": "Plan B",
     "steps": "Production steps of plan {name}"
+  },
+  "pages": {
+    "home": {
+      "title": "Production calculator for Factorio",
+      "intro": "Pick a product and a rate. ProdCalc walks the whole recipe tree and tells you how many machines, belts, resources and how much electricity the line needs.",
+      "quickStart": "Quick start",
+      "rate": "Rate per minute",
+      "calculate": "Calculate",
+      "presets": "Common targets",
+      "recent": "Recent plans",
+      "noPlansTitle": "No plans yet",
+      "noPlansText": "Calculate a production line in the calculator and save it as a plan",
+      "allPlans": "All plans",
+      "itemRequired": "Pick a product"
+    },
+    "calculator": {
+      "title": "Calculator",
+      "subtitle": "The result updates with every change",
+      "target": "Production target",
+      "rate": "Rate per minute",
+      "rateError": "Enter a number above 0 and at most {max}",
+      "settings": "Plan settings",
+      "useDefaults": "Use defaults",
+      "savePlan": "Save plan",
+      "saved": "Plan saved",
+      "emptyTitle": "Pick a product",
+      "emptyText": "Choose what to produce and enter a rate per minute",
+      "invalidTitle": "Invalid rate",
+      "defaultName": "{item} {rate}/min"
+    },
+    "catalog": {
+      "title": "Recipe catalog",
+      "subtitle": "Every item and recipe the calculator works with",
+      "count": "Items: {count}",
+      "category": "Category",
+      "emptyTitle": "Nothing found",
+      "emptyText": "Try another name or category",
+      "clear": "Clear filter",
+      "rawNote": "Raw resource, no recipe"
+    },
+    "item": {
+      "title": "Item detail",
+      "recipe": "Recipe",
+      "rawNote": "This is a raw resource. It is mined or pumped, not crafted",
+      "usedIn": "Where it is used",
+      "notUsed": "Not used in any recipe",
+      "madeFrom": "Raw resources for {rate} / min",
+      "notFoundTitle": "Item does not exist",
+      "notFoundText": "We do not know an item called {id}",
+      "backToCatalog": "Back to catalog",
+      "calculate": "Calculate production"
+    },
+    "plans": {
+      "title": "Saved plans",
+      "subtitle": "Select two plans to compare them side by side",
+      "search": "Search plans",
+      "emptyTitle": "No plans yet",
+      "emptyText": "Save a plan in the calculator with the Save plan button",
+      "toCalculator": "Open calculator",
+      "noMatchTitle": "No plan matches the search",
+      "compareSelected": "Selected for comparison: {count} of 2",
+      "compareHint": "Select one more plan",
+      "clearSelection": "Clear selection",
+      "deleteTitle": "Delete plan",
+      "deleteText": "Plan {name} will be deleted permanently",
+      "renameTitle": "Rename plan",
+      "deleted": "Plan deleted",
+      "renamed": "Plan renamed"
+    },
+    "settings": {
+      "title": "Settings",
+      "defaults": "Default plan settings",
+      "defaultsHint": "Used for every new plan",
+      "appearance": "Appearance and language",
+      "reset": "Restore defaults",
+      "resetTitle": "Restore settings",
+      "resetText": "Settings return to their original values. Saved plans stay",
+      "resetDone": "Settings restored"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "The address does not exist or has changed",
+      "home": "Back to home"
+    }
   }
 }
