@@ -24,7 +24,7 @@ stroju 3 s modulmi produktivity.
 | Jazyk | TypeScript |
 | Routing | Vue Router, hash history, lazy loading stránok |
 | Stav | Pinia (setup stores) + `pinia-plugin-persistedstate` (localStorage) |
-| UI | Vuetify 3 + vlastné CSS, písmo Barlow, ikony Material Design Icons |
+| UI | Vuetify 3 + vlastné CSS v štýle herného rozhrania, písmo Titillium Web, ikony položiek z hry |
 | Preklady | vue-i18n, slovenčina a angličtina |
 | Testy | Vitest |
 
@@ -50,7 +50,7 @@ npm run lint       # oxlint + ESLint
 | `#/catalog` | Katalóg receptov s hľadaním a filtrom kategórie |
 | `#/item/:id` | Detail položky: recept, kde sa používa, suroviny |
 | `#/plans` | Uložené plány: premenovanie, mazanie, porovnanie dvoch plánov |
-| `#/settings` | Nastavenia: predvolený stroj, pás, moduly, téma, jazyk |
+| `#/settings` | Nastavenia: predvolený stroj, pás, moduly, téma (tmavá v štýle hry alebo svetlá), jazyk |
 | čokoľvek iné | Stránka 404 |
 
 ## Štruktúra projektu
@@ -131,9 +131,10 @@ Dve veci, vďaka ktorým to na Pages funguje:
 ## Zdroj dát a licencia
 
 Recepty a hodnoty strojov vychádzajú z [oficiálnej Factorio wiki](https://wiki.factorio.com/) (vanilla hra
-bez rozšírení). Namiesto herných ikon aplikácia používa všeobecné ikony z Material Design Icons.
+bez rozšírení). Ikony položiek v `public/icons/` a `public/ui/` sú herné ikony stiahnuté z tej istej wiki.
 
-ProdCalc je neoficiálny fanúšikovský projekt. Nie je spojený so spoločnosťou Wube Software ani ňou
-podporovaný. Factorio je ochranná známka spoločnosti Wube Software.
+ProdCalc je neoficiálny, nekomerčný fanúšikovský projekt. Nie je spojený so spoločnosťou Wube Software ani
+ňou podporovaný. Factorio, jeho ikony a grafika sú ochranné známky a autorské diela spoločnosti Wube Software.
 
-Kód je pod licenciou uvedenou v súbore [LICENSE](LICENSE).
+Kód je pod licenciou uvedenou v súbore [LICENSE](LICENSE). **Táto licencia sa nevzťahuje na herné ikony**,
+ich práva patria spoločnosti Wube Software (pozri `public/icons/NOTICE.md`).
