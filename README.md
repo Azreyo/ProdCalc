@@ -7,7 +7,7 @@ receptov a ukáže:
 - koľko strojov treba na každý medzikrok,
 - spotrebu surovín za minútu,
 - koľko pásov treba na prepravu,
-- odhad spotreby elektriny,
+- odhad spotreby elektriny a znečistenia,
 - odhad nákladov na výstavbu (stroje a pásy rozpísané na suroviny).
 
 Uložené plány sa dajú **porovnať vedľa seba**, napríklad Montážny stroj 2 bez modulov oproti Montážnemu
@@ -46,11 +46,11 @@ npm run lint       # oxlint + ESLint
 | Adresa | Stránka |
 | --- | --- |
 | `#/` | Domov: rýchly štart, časté ciele, posledné plány |
-| `#/calculator` | Kalkulátor: produkt, rýchlosť, nastavenia, výsledky |
+| `#/calculator` | Kalkulátor: produkt, rýchlosť, nastavenia, prispôsobenie, výsledky |
 | `#/catalog` | Katalóg receptov s hľadaním a filtrom kategórie |
 | `#/item/:id` | Detail položky: recept, kde sa používa, suroviny |
 | `#/plans` | Uložené plány: premenovanie, mazanie, porovnanie dvoch plánov |
-| `#/settings` | Nastavenia: predvolený stroj, pás, moduly, téma (tmavá v štýle hry alebo svetlá), jazyk |
+| `#/settings` | Nastavenia: predvolený stroj, pec, pás, moduly, téma (tmavá v štýle hry alebo svetlá), jazyk |
 | čokoľvek iné | Stránka 404 |
 
 ## Štruktúra projektu
@@ -97,14 +97,24 @@ počet strojov            = (požadované množstvo za minútu ÷ výstup recept
 
 - Strom receptov sa prechádza rekurzívne až po suroviny (ruda, uhlie, kameň, voda, ropa).
 - Rovnaký medziprodukt z viacerých vetiev sa sčíta do jedného kroku.
-- Moduly menia rýchlosť, spotrebu energie a produktivitu stroja.
+- Moduly menia rýchlosť, spotrebu energie, znečistenie a produktivitu stroja.
+- Pec sa dá zvoliť: kamenná (rýchlosť 1) a oceľová (rýchlosť 2) spaľujú uhlie, elektrická (rýchlosť 2)
+  berie elektrinu a moduly. Každá má iné znečistenie. Palivo sa pripočíta k surovinám.
 - Cyklus v receptoch sa zastaví: položka, ktorá sa práve rozpisuje, sa pri druhom stretnutí počíta
   ako surovina a plán na to upozorní.
+
+### Prispôsobenie kalkulátora
+
+- **Dovážané položky.** Ikonou dovozu v tabuľke označíš medziprodukt, ktorý linka nevyrába a dostáva
+  hotový. Strom receptov sa pri ňom zastaví a položka sa ukáže medzi vstupmi. Ukladá sa s plánom.
+- **Stĺpce tabuľky.** Príkon, znečistenie a pásy sa dajú skryť; voľba sa pamätá.
+- **Stroje pre plán.** Montážny stroj, pec, pás a moduly sa dajú zmeniť len pre aktuálny plán,
+  bez zmeny predvolených nastavení.
 
 ### Zjednodušenia
 
 - Každá položka má jeden recept. Vedľajšie produkty rafinácie ropy sa nepočítajú.
-- Tavenie vždy prebieha v elektrických peciach.
+- Pece na palivo spaľujú uhlie (4 MJ na kus).
 - Moduly sú úrovne 3 a zapĺňajú všetky sloty stroja; produktivita sa uplatní na každý recept.
 - Náklady na výstavbu rátajú celé stroje a 20 dielikov pásu na každý potrebný pás.
 
