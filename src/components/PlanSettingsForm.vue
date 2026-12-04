@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ASSEMBLER_TIERS, BELT_TIERS, MODULE_TYPES } from '@/data/machines'
+import IconSelect from '@/components/IconSelect.vue'
+import { ASSEMBLERS, ASSEMBLER_TIERS, BELTS, BELT_TIERS, MODULE_ICON_IDS, MODULE_TYPES } from '@/data/machines'
 import type { PlanSettings } from '@/types'
 
-// Three selects editing one PlanSettings object through v-model. The form
+// Three icon selects editing one PlanSettings object through v-model. The form
 // never changes the object it received: every change emits a new copy, so the
 // data keeps flowing one way (props down, events up).
 const model = defineModel<PlanSettings>({ required: true })
@@ -33,18 +34,27 @@ const moduleType = computed({
   },
 })
 
+// Every option carries the id of the item whose game icon represents it.
 const assemblerOptions = computed(() =>
-  ASSEMBLER_TIERS.map((tier) => ({ value: tier, title: t('planSettings.assemblerTier', { tier }) })),
+  ASSEMBLER_TIERS.map((tier) => ({
+    value: tier,
+    title: t('planSettings.assemblerTier', { tier }),
+    iconId: ASSEMBLERS[tier].id,
+  })),
 )
-const beltOptions = computed(() => BELT_TIERS.map((tier) => ({ value: tier, title: t(`belt.${tier}`) })))
-const moduleOptions = computed(() => MODULE_TYPES.map((type) => ({ value: type, title: t(`module.${type}`) })))
+const beltOptions = computed(() =>
+  BELT_TIERS.map((tier) => ({ value: tier, title: t(`belt.${tier}`), iconId: BELTS[tier].itemId })),
+)
+const moduleOptions = computed(() =>
+  MODULE_TYPES.map((type) => ({ value: type, title: t(`module.${type}`), iconId: MODULE_ICON_IDS[type] })),
+)
 </script>
 
 <template>
   <div class="plan-settings">
-    <v-select v-model="assemblerTier" :items="assemblerOptions" :label="t('planSettings.assembler')" />
-    <v-select v-model="beltTier" :items="beltOptions" :label="t('planSettings.belt')" />
-    <v-select v-model="moduleType" :items="moduleOptions" :label="t('planSettings.modules')" />
+    <IconSelect v-model="assemblerTier" :items="assemblerOptions" :label="t('planSettings.assembler')" />
+    <IconSelect v-model="beltTier" :items="beltOptions" :label="t('planSettings.belt')" />
+    <IconSelect v-model="moduleType" :items="moduleOptions" :label="t('planSettings.modules')" />
   </div>
 </template>
 
