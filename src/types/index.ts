@@ -116,7 +116,7 @@ export interface SavedPlan {
   createdAt: string
 }
 
-export type PlanDiffKey = 'machines' | 'power' | 'belts' | 'rawTotal' | 'buildCost'
+export type PlanDiffKey = 'machines' | 'power' | 'belts' | 'buildCost' | 'rawTotal'
 
 export interface PlanDiffRow {
   key: PlanDiffKey
