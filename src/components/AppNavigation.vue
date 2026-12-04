@@ -5,6 +5,7 @@ import { RouterLink } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { SUPPORTED_LOCALES } from '@/plugins/i18n'
 import { useSettingsStore } from '@/stores/settings'
+import { LOGO_URL } from '@/utils/icons'
 
 // Sidebar on wide screens, a drawer behind a menu button on narrow ones.
 // Language and theme are bound to the settings store, the single source of truth.
@@ -41,7 +42,9 @@ const isDark = computed({
 <template>
   <v-app-bar v-if="!mdAndUp" flat border="b" density="comfortable">
     <v-app-bar-nav-icon :aria-label="t('app.openMenu')" :aria-expanded="drawer" @click="drawer = !drawer" />
-    <span class="app-nav__brand app-nav__brand--bar">{{ t('app.name') }}</span>
+    <span class="app-nav__brand app-nav__brand--bar">
+      <img :src="LOGO_URL" alt="" width="24" height="24" />{{ t('app.name') }}
+    </span>
   </v-app-bar>
 
   <v-navigation-drawer
@@ -52,7 +55,7 @@ const isDark = computed({
     :aria-label="t('app.mainNavigation')"
   >
     <div class="app-nav__head">
-      <span class="app-nav__brand">{{ t('app.name') }}</span>
+      <span class="app-nav__brand"><img :src="LOGO_URL" alt="" width="28" height="28" />{{ t('app.name') }}</span>
       <span class="app-nav__tagline text-muted">{{ t('app.tagline') }}</span>
     </div>
 
@@ -103,9 +106,13 @@ const isDark = computed({
 }
 
 .app-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--heading-color);
   font-family: var(--font-display);
   font-size: 1.375rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -134,25 +141,29 @@ const isDark = computed({
   min-height: 40px;
   padding: 8px 12px;
   border-radius: var(--radius-control);
-  color: inherit;
+  background: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+  color: var(--nav-color);
   font-size: 0.9375rem;
+  font-weight: var(--nav-weight);
   text-decoration: none;
   transition: background-color 120ms var(--ease);
 }
 
 .app-nav__link .v-icon {
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  color: var(--nav-icon-color);
 }
 
 .app-nav__link:hover {
-  background: rgba(var(--v-theme-on-surface), 0.06);
+  background: var(--nav-hover-bg);
 }
 
-/* The current page: a surface step, the accent colour and a heavier weight. */
+/* The current page. The colours come from the theme: a tinted row in the
+   light theme, a pressed orange button in the game theme. */
 .app-nav__link[aria-current='page'] {
-  background: rgba(var(--v-theme-primary), 0.12);
-  color: rgb(var(--v-theme-primary));
-  font-weight: 500;
+  background: var(--nav-current-bg);
+  color: var(--nav-current-color);
+  font-weight: 600;
 }
 
 .app-nav__link[aria-current='page'] .v-icon {
