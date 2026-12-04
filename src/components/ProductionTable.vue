@@ -6,7 +6,7 @@ import MachineBadge from '@/components/MachineBadge.vue'
 import { useFormat } from '@/composables/useFormat'
 import { useRecipesStore } from '@/stores/recipes'
 import { wholeMachines } from '@/utils/calculator'
-import type { PlanStep } from '@/types'
+import type { PlanStep, TableColumn } from '@/types'
 
 // Sortable table of production steps. It only displays what it gets in props,
 // so the calculator page and the plan comparison can both use it.
@@ -14,23 +14,46 @@ interface Props {
   steps: PlanStep[]
   /** Accessible name of the table. */
   label?: string
+  /** Optional columns to show; all of them by default. */
+  visibleColumns?: TableColumn[]
+  /** Adds a button to each row that marks the item as imported. */
+  importable?: boolean
+  /** Item that can never be imported (the target of the plan). */
+  lockedItemId?: string | null
 }
 
 const props = withDefaults(defineProps<Props>(), {
   label: undefined,
+  visibleColumns: () => ['power', 'belts', 'pollution'],
+  importable: false,
+  lockedItemId: null,
 })
+
+const emit = defineEmits<{
+  import: [itemId: string]
+}>()
 
 const { t } = useI18n()
 const { num, power } = useFormat()
 const recipesStore = useRecipesStore()
 
-const headers = computed(() => [
-  { title: t('table.item'), key: 'name', sortable: true },
-  { title: t('table.rate'), key: 'ratePerMinute', align: 'end' as const, sortable: true },
-  { title: t('table.machines'), key: 'machineCount', sortable: true },
-  { title: t('table.power'), key: 'powerKw', align: 'end' as const, sortable: true },
-  { title: t('table.belts'), key: 'beltCount', align: 'end' as const, sortable: true },
-])
+// Optional columns are filtered by the `visibleColumns` prop; the first three
+// always stay, because the table makes no sense without them.
+const headers = computed(() => {
+  const optional = [
+    { column: 'power', title: t('table.power'), key: 'powerKw', align: 'end' as const, sortable: true },
+    { column: 'pollution', title: t('table.pollution'), key: 'pollutionPerMinute', align: 'end' as const, sortable: true },
+    { column: 'belts', title: t('table.belts'), key: 'beltCount', align: 'end' as const, sortable: true },
+  ]
+  const actions = props.importable ? [{ title: t('table.actions'), key: 'actions', align: 'end' as const, sortable: false }] : []
+  return [
+    { title: t('table.item'), key: 'name', sortable: true },
+    { title: t('table.rate'), key: 'ratePerMinute', align: 'end' as const, sortable: true },
+    { title: t('table.machines'), key: 'machineCount', sortable: true },
+    ...optional.filter((header) => props.visibleColumns.some((column) => column === header.column)),
+    ...actions,
+  ]
+})
 
 // Rows add the translated names, so sorting by name follows the language.
 const rows = computed(() =>
@@ -81,7 +104,24 @@ function share(machines: number): string {
     </template>
 
     <template #[`item.powerKw`]="{ item }">
-      <span class="numeric">{{ power(item.powerKw) }}</span>
+      <span v-if="item.fuelKw > 0" class="text-muted">{{ t('table.fuel') }}</span>
+      <span v-else class="numeric">{{ power(item.powerKw) }}</span>
+    </template>
+
+    <template #[`item.pollutionPerMinute`]="{ item }">
+      <span class="numeric">{{ num(item.pollutionPerMinute) }}</span>
+    </template>
+
+    <template #[`item.actions`]="{ item }">
+      <v-btn
+        v-if="item.itemId !== lockedItemId"
+        icon="mdi-tray-arrow-down"
+        variant="text"
+        size="small"
+        :aria-label="t('table.import', { item: item.name })"
+        :title="t('table.import', { item: item.name })"
+        @click="emit('import', item.itemId)"
+      />
     </template>
 
     <template #[`item.beltCount`]="{ item }">
