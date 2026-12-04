@@ -4,7 +4,7 @@ import { useCalculator } from '@/composables/useCalculator'
 import { useRecipesStore } from '@/stores/recipes'
 import { useSettingsStore } from '@/stores/settings'
 import { beltTiersFor } from '@/data/machines'
-import { calculatePlan } from '@/utils/calculator'
+import { buildPlanTree, calculatePlan } from '@/utils/calculator'
 import type { PlanResult, PlanSettings, SavedPlan } from '@/types'
 
 // The plan being edited plus the list of saved plans. Only inputs are stored;
@@ -39,6 +39,14 @@ export const usePlanStore = defineStore(
         }
       },
     )
+
+    /** The same plan as a recipe tree, for the optional tree view. */
+    const tree = computed(() => {
+      if (error.value !== null || !targetItemId.value || ratePerMinute.value === null) {
+        return null
+      }
+      return buildPlanTree(targetItemId.value, ratePerMinute.value, settings.value, recipesStore.data)
+    })
 
     /** Newest first, for the home page. */
     const recentPlans = computed(() =>
@@ -127,6 +135,7 @@ export const usePlanStore = defineStore(
       settings,
       savedPlans,
       result,
+      tree,
       error,
       recentPlans,
       setTarget,
