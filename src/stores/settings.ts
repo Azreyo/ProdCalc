@@ -9,6 +9,7 @@ import type {
   LocaleCode,
   ModuleType,
   PlanSettings,
+  StepsView,
   TableColumn,
   ThemeName,
 } from '@/types'
@@ -30,6 +31,8 @@ export const useSettingsStore = defineStore(
     const locale = ref<LocaleCode>(DEFAULT_LOCALE)
     /** Optional columns shown in the production table. */
     const visibleColumns = ref<TableColumn[]>([...ALL_TABLE_COLUMNS])
+    /** Whether the calculator lists the steps in a table or as a recipe tree. */
+    const stepsView = ref<StepsView>('table')
 
     /** Defaults for a new plan, as one object. Writable so forms can v-model it. */
     const planDefaults = computed<PlanSettings>({
@@ -58,9 +61,10 @@ export const useSettingsStore = defineStore(
       theme.value = 'dark'
       locale.value = DEFAULT_LOCALE
       visibleColumns.value = [...ALL_TABLE_COLUMNS]
+      stepsView.value = 'table'
     }
 
-    return { gameMode, assemblerTier, furnaceTier, beltTier, moduleType, theme, locale, visibleColumns, planDefaults, reset }
+    return { gameMode, assemblerTier, furnaceTier, beltTier, moduleType, theme, locale, visibleColumns, stepsView, planDefaults, reset }
   },
   { persist: true },
 )
