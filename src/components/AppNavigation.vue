@@ -13,6 +13,14 @@ const settingsStore = useSettingsStore()
 
 const drawer = ref(false)
 
+// Always open as a sidebar on wide screens; on narrow ones it follows the menu button.
+const drawerOpen = computed({
+  get: () => mdAndUp.value || drawer.value,
+  set: (value) => {
+    drawer.value = value
+  },
+})
+
 const links = computed(() => [
   { to: { name: 'home' }, icon: 'mdi-home-outline', title: t('nav.home') },
   { to: { name: 'calculator' }, icon: 'mdi-calculator-variant-outline', title: t('nav.calculator') },
@@ -35,7 +43,13 @@ const isDark = computed({
     <span class="app-nav__brand app-nav__brand--bar">{{ t('app.name') }}</span>
   </v-app-bar>
 
-  <v-navigation-drawer v-model="drawer" :permanent="mdAndUp" width="240" :aria-label="t('app.mainNavigation')">
+  <v-navigation-drawer
+    v-model="drawerOpen"
+    :permanent="mdAndUp"
+    :temporary="!mdAndUp"
+    width="240"
+    :aria-label="t('app.mainNavigation')"
+  >
     <div class="app-nav__head">
       <span class="app-nav__brand">{{ t('app.name') }}</span>
       <span class="app-nav__tagline text-muted">{{ t('app.tagline') }}</span>
