@@ -32,6 +32,7 @@ const settingsStore = useSettingsStore()
 const item = computed(() => recipesStore.itemById(props.id))
 const recipe = computed(() => recipesStore.recipeFor(props.id))
 const usedIn = computed(() => recipesStore.usedIn(props.id))
+const alternatives = computed(() => recipesStore.alternativesFor(props.id))
 
 // The same calculator as on the main page, here for a fixed reference rate.
 const { result } = useCalculator(
@@ -81,6 +82,14 @@ function onCalculate(itemId: string): void {
             </li>
           </ul>
         </v-card>
+      </section>
+
+      <section v-if="alternatives.length > 0" class="item-detail__used" aria-labelledby="alternatives-title">
+        <h2 id="alternatives-title">{{ t('pages.item.alternatives') }}</h2>
+        <p class="text-muted">{{ t('pages.item.alternativesHint') }}</p>
+        <div class="card-grid">
+          <RecipeCard v-for="other in alternatives" :key="other.id" :recipe="other" hide-action />
+        </div>
       </section>
 
       <section class="item-detail__used" aria-labelledby="used-in-title">
