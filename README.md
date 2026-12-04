@@ -1,0 +1,139 @@
+# ProdCalc – kalkulátor výroby pre Factorio
+
+Fanúšikovská webová aplikácia pre hru [Factorio](https://www.factorio.com/). Zvolíš produkt a požadovanú
+rýchlosť výroby (napríklad 60 automatizačných vedeckých balíčkov za minútu) a ProdCalc prejde celý strom
+receptov a ukáže:
+
+- koľko strojov treba na každý medzikrok,
+- spotrebu surovín za minútu,
+- koľko pásov treba na prepravu,
+- odhad spotreby elektriny,
+- odhad nákladov na výstavbu (stroje a pásy rozpísané na suroviny).
+
+Uložené plány sa dajú **porovnať vedľa seba**, napríklad Montážny stroj 2 bez modulov oproti Montážnemu
+stroju 3 s modulmi produktivity.
+
+Živá verzia: https://azreyo.github.io/ProdCalc/
+
+## Technológie
+
+| Oblasť | Použité |
+| --- | --- |
+| Framework | Vue 3, Composition API, `<script setup lang="ts">` |
+| Build | Vite |
+| Jazyk | TypeScript |
+| Routing | Vue Router, hash history, lazy loading stránok |
+| Stav | Pinia (setup stores) + `pinia-plugin-persistedstate` (localStorage) |
+| UI | Vuetify 3 + vlastné CSS, písmo Barlow, ikony Material Design Icons |
+| Preklady | vue-i18n, slovenčina a angličtina |
+| Testy | Vitest |
+
+## Inštalácia a spustenie
+
+Potrebuješ Node.js 20.19 alebo novší (odporúčaný je 22).
+
+```sh
+npm install        # závislosti
+npm run dev        # vývojový server na http://localhost:5173/ProdCalc/
+npm run build      # kontrola typov a produkčný build do dist/
+npm run preview    # lokálny náhľad produkčného buildu
+npm run test:unit  # unit testy
+npm run lint       # oxlint + ESLint
+```
+
+## Stránky
+
+| Adresa | Stránka |
+| --- | --- |
+| `#/` | Domov: rýchly štart, časté ciele, posledné plány |
+| `#/calculator` | Kalkulátor: produkt, rýchlosť, nastavenia, výsledky |
+| `#/catalog` | Katalóg receptov s hľadaním a filtrom kategórie |
+| `#/item/:id` | Detail položky: recept, kde sa používa, suroviny |
+| `#/plans` | Uložené plány: premenovanie, mazanie, porovnanie dvoch plánov |
+| `#/settings` | Nastavenia: predvolený stroj, pás, moduly, téma, jazyk |
+| čokoľvek iné | Stránka 404 |
+
+## Štruktúra projektu
+
+```
+src/
+  main.ts              vstupný bod: Pinia, router, i18n, Vuetify
+  App.vue              kostra: navigácia, aktuálna stránka, titulok a jazyk dokumentu
+  router/              routy, každá stránka sa načíta až pri otvorení
+  types/               dátový model (TypeScript interfaces)
+  data/                recepty a položky (JSON), stroje, pásy a moduly
+  utils/               čisté funkcie: výpočet, porovnanie plánov, formátovanie
+  composables/         useCalculator, useDebounce, useFormat
+  stores/              Pinia: recipes, plan, settings
+  components/          znovupoužiteľné komponenty
+  views/               stránky
+  locales/             preklady sk.json a en.json
+  plugins/             nastavenie Vuetify a vue-i18n
+```
+
+## Ako tečú dáta
+
+1. **Stores sú zdroj pravdy.** `useRecipesStore` drží statické dáta hry, `useSettingsStore` predvoľby
+   používateľa a `usePlanStore` rozpracovaný plán a zoznam uložených plánov. Predvoľby a plány sa
+   ukladajú do localStorage.
+2. **Výsledok sa nikde neukladá.** `usePlanStore.result` je `computed`, ktoré volá čistú funkciu
+   `calculatePlan()`. Zmena produktu, rýchlosti alebo nastavenia ho prepočíta sama.
+3. **Props dole.** Stránka si vezme dáta zo store a pošle ich komponentom cez props
+   (`ProductionTable` dostane `steps`, `SummaryPanel` dostane `result`).
+4. **Udalosti hore.** Komponent nič nemení sám, len oznámi, čo používateľ spravil
+   (`RecipeCard` → `calculate`, `PlanCard` → `open` / `rename` / `delete`, `ConfirmDialog` → `confirm`).
+   Stránka potom zavolá akciu v store.
+5. **`v-model` tam, kde komponent upravuje jednu hodnotu.** `ItemSelector`, `SearchBar`,
+   `PlanSettingsForm`, `ConfirmDialog`, `PlanNameDialog` a výber plánu v `PlanCard` používajú `defineModel`.
+
+## Výpočet
+
+Funkcia `calculatePlan()` v `src/utils/calculator.ts`:
+
+```
+výstup receptu za minútu = (množstvo z receptu ÷ čas receptu) × 60
+počet strojov            = (požadované množstvo za minútu ÷ výstup receptu za minútu) ÷ rýchlosť stroja
+```
+
+- Strom receptov sa prechádza rekurzívne až po suroviny (ruda, uhlie, kameň, voda, ropa).
+- Rovnaký medziprodukt z viacerých vetiev sa sčíta do jedného kroku.
+- Moduly menia rýchlosť, spotrebu energie a produktivitu stroja.
+- Cyklus v receptoch sa zastaví: položka, ktorá sa práve rozpisuje, sa pri druhom stretnutí počíta
+  ako surovina a plán na to upozorní.
+
+### Zjednodušenia
+
+- Každá položka má jeden recept. Vedľajšie produkty rafinácie ropy sa nepočítajú.
+- Tavenie vždy prebieha v elektrických peciach.
+- Moduly sú úrovne 3 a zapĺňajú všetky sloty stroja; produktivita sa uplatní na každý recept.
+- Náklady na výstavbu rátajú celé stroje a 20 dielikov pásu na každý potrebný pás.
+
+## Prístupnosť
+
+Cieľom je WCAG 2.0 AA: kontrast textu aspoň 4,5:1 v oboch témach, ovládanie klávesnicou, viditeľný
+focus, odkaz „Preskočiť na obsah", titulok a jazyk dokumentu podľa stránky a zvoleného jazyka,
+popisy pri poliach a chybách a žiadna informácia len farbou.
+
+## Nasadenie na GitHub Pages
+
+Nasadenie robí workflow `.github/workflows/deploy.yml` pri každom pushi do vetvy `main`.
+
+1. V repozitári otvor **Settings → Pages** a v časti **Build and deployment** nastav **Source** na
+   **GitHub Actions**. Stačí to spraviť raz.
+2. Pushni do `main`. Workflow skontroluje typy, spustí testy, zostaví aplikáciu a nasadí priečinok `dist`.
+3. Aplikácia beží na `https://<používateľ>.github.io/ProdCalc/`.
+
+Dve veci, vďaka ktorým to na Pages funguje:
+
+- `base: '/ProdCalc/'` vo `vite.config.ts`. Pri inom názve repozitára ho treba zmeniť.
+- `createWebHashHistory()` v routeri. Adresy majú tvar `#/calculator`, takže obnovenie stránky nekončí chybou 404.
+
+## Zdroj dát a licencia
+
+Recepty a hodnoty strojov vychádzajú z [oficiálnej Factorio wiki](https://wiki.factorio.com/) (vanilla hra
+bez rozšírení). Namiesto herných ikon aplikácia používa všeobecné ikony z Material Design Icons.
+
+ProdCalc je neoficiálny fanúšikovský projekt. Nie je spojený so spoločnosťou Wube Software ani ňou
+podporovaný. Factorio je ochranná známka spoločnosti Wube Software.
+
+Kód je pod licenciou uvedenou v súbore [LICENSE](LICENSE).
