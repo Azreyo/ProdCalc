@@ -250,7 +250,7 @@ const TREND_ICONS = { less: 'mdi-arrow-down', more: 'mdi-arrow-up', same: 'mdi-e
   margin-bottom: 12px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1500px) {
   .comparison__tables {
     grid-template-columns: 1fr;
   }
