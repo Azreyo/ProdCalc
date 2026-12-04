@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { SUPPORTED_LOCALES } from '@/plugins/i18n'
+import { GAME_MODES } from '@/stores/recipes'
 import { useSettingsStore } from '@/stores/settings'
 import { LOGO_URL } from '@/utils/icons'
 
@@ -72,6 +73,18 @@ const isDark = computed({
 
     <template #append>
       <div class="app-nav__prefs">
+        <v-btn-toggle
+          v-model="settingsStore.gameMode"
+          mandatory
+          density="compact"
+          variant="outlined"
+          divided
+          :aria-label="t('gameMode.label')"
+        >
+          <v-btn v-for="mode in GAME_MODES" :key="mode" :value="mode" size="small">
+            {{ t(`gameMode.${mode}`) }}
+          </v-btn>
+        </v-btn-toggle>
         <v-btn-toggle
           v-model="settingsStore.locale"
           mandatory
