@@ -5,7 +5,7 @@ import GameIcon from '@/components/GameIcon.vue'
 import ItemIcon from '@/components/ItemIcon.vue'
 import MachineBadge from '@/components/MachineBadge.vue'
 import { useFormat } from '@/composables/useFormat'
-import { ASSEMBLERS, BELTS, MODULE_ICON_IDS } from '@/data/machines'
+import { ASSEMBLERS, BELTS, FURNACES, MODULE_ICON_IDS } from '@/data/machines'
 import { usePlanStore } from '@/stores/plan'
 import { useRecipesStore } from '@/stores/recipes'
 import type { SavedPlan } from '@/types'
@@ -39,6 +39,7 @@ const recipesStore = useRecipesStore()
 const result = computed(() => planStore.resultFor(props.plan))
 const assemblerId = computed(() => ASSEMBLERS[props.plan.settings.assemblerTier].id)
 const assemblerName = computed(() => recipesStore.itemName(assemblerId.value))
+const furnaceId = computed(() => FURNACES[props.plan.settings.furnaceTier].id)
 const moduleIconId = computed(() => MODULE_ICON_IDS[props.plan.settings.moduleType])
 const createdAt = computed(() =>
   new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(props.plan.createdAt)),
@@ -74,6 +75,7 @@ const createdAt = computed(() =>
 
     <ul class="plan-card__settings">
       <li><MachineBadge :name="assemblerName" :item-id="assemblerId" /></li>
+      <li><MachineBadge :name="recipesStore.itemName(furnaceId)" :item-id="furnaceId" /></li>
       <li>
         <GameIcon :item-id="BELTS[plan.settings.beltTier].itemId" :size="20" />
         {{ t(`belt.${plan.settings.beltTier}`) }}

@@ -2,21 +2,39 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconSelect from '@/components/IconSelect.vue'
-import { ASSEMBLERS, ASSEMBLER_TIERS, BELTS, BELT_TIERS, MODULE_ICON_IDS, MODULE_TYPES } from '@/data/machines'
+import {
+  ASSEMBLERS,
+  ASSEMBLER_TIERS,
+  BELTS,
+  BELT_TIERS,
+  FURNACES,
+  FURNACE_TIERS,
+  MODULE_ICON_IDS,
+  MODULE_TYPES,
+} from '@/data/machines'
+import { useRecipesStore } from '@/stores/recipes'
 import type { PlanSettings } from '@/types'
 
-// Three icon selects editing one PlanSettings object through v-model. The form
+// Icon selects editing one PlanSettings object through v-model. The form
 // never changes the object it received: every change emits a new copy, so the
 // data keeps flowing one way (props down, events up).
 const model = defineModel<PlanSettings>({ required: true })
 
 const { t } = useI18n()
+const recipesStore = useRecipesStore()
 
 // One writable computed per field keeps the template a plain v-model.
 const assemblerTier = computed({
   get: () => model.value.assemblerTier,
   set: (value) => {
     model.value = { ...model.value, assemblerTier: value }
+  },
+})
+
+const furnaceTier = computed({
+  get: () => model.value.furnaceTier,
+  set: (value) => {
+    model.value = { ...model.value, furnaceTier: value }
   },
 })
 
@@ -42,6 +60,13 @@ const assemblerOptions = computed(() =>
     iconId: ASSEMBLERS[tier].id,
   })),
 )
+const furnaceOptions = computed(() =>
+  FURNACE_TIERS.map((tier) => ({
+    value: tier,
+    title: recipesStore.itemName(FURNACES[tier].id),
+    iconId: FURNACES[tier].id,
+  })),
+)
 const beltOptions = computed(() =>
   BELT_TIERS.map((tier) => ({ value: tier, title: t(`belt.${tier}`), iconId: BELTS[tier].itemId })),
 )
@@ -53,6 +78,7 @@ const moduleOptions = computed(() =>
 <template>
   <div class="plan-settings">
     <IconSelect v-model="assemblerTier" :items="assemblerOptions" :label="t('planSettings.assembler')" />
+    <IconSelect v-model="furnaceTier" :items="furnaceOptions" :label="t('planSettings.furnace')" />
     <IconSelect v-model="beltTier" :items="beltOptions" :label="t('planSettings.belt')" />
     <IconSelect v-model="moduleType" :items="moduleOptions" :label="t('planSettings.modules')" />
   </div>

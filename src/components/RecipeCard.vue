@@ -33,7 +33,7 @@ const settingsStore = useSettingsStore()
 
 const title = computed(() => recipesStore.recipeName(props.recipe))
 // The icon shows the machine a new plan would use with the current defaults.
-const machineId = computed(() => machineFor(props.recipe.machineType, settingsStore.assemblerTier).id)
+const machineId = computed(() => machineFor(props.recipe.machineType, settingsStore.planDefaults).id)
 const mainProductId = computed(() => props.recipe.products[0]?.id)
 
 function onCalculate(): void {
