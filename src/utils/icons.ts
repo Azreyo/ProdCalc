@@ -5,7 +5,7 @@ export function itemIconUrl(itemId: string): string {
   return `${import.meta.env.BASE_URL}icons/${itemId}.png`
 }
 
-/** The app's own gear mark; the same file is the favicon. */
+/** The app's own mark, two belt lanes forming an equals sign; the same file is the favicon. */
 export const LOGO_URL = `${import.meta.env.BASE_URL}favicon.svg`
 
 export const TIME_ICON_URL = `${import.meta.env.BASE_URL}ui/time.png`
