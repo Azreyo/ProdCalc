@@ -6,13 +6,14 @@ import {
   ASSEMBLERS,
   ASSEMBLER_TIERS,
   BELTS,
-  BELT_TIERS,
+  beltTiersFor,
   FURNACES,
   FURNACE_TIERS,
   MODULE_ICON_IDS,
   MODULE_TYPES,
 } from '@/data/machines'
 import { useRecipesStore } from '@/stores/recipes'
+import { useSettingsStore } from '@/stores/settings'
 import type { PlanSettings } from '@/types'
 
 // Icon selects editing one PlanSettings object through v-model. The form
@@ -22,6 +23,7 @@ const model = defineModel<PlanSettings>({ required: true })
 
 const { t } = useI18n()
 const recipesStore = useRecipesStore()
+const settingsStore = useSettingsStore()
 
 // One writable computed per field keeps the template a plain v-model.
 const assemblerTier = computed({
@@ -68,7 +70,7 @@ const furnaceOptions = computed(() =>
   })),
 )
 const beltOptions = computed(() =>
-  BELT_TIERS.map((tier) => ({ value: tier, title: t(`belt.${tier}`), iconId: BELTS[tier].itemId })),
+  beltTiersFor(settingsStore.gameMode).map((tier) => ({ value: tier, title: t(`belt.${tier}`), iconId: BELTS[tier].itemId })),
 )
 const moduleOptions = computed(() =>
   MODULE_TYPES.map((type) => ({ value: type, title: t(`module.${type}`), iconId: MODULE_ICON_IDS[type] })),
