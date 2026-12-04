@@ -5,7 +5,13 @@ import { calculatePlan } from '@/utils/calculator'
 import type { CalculatorData, Item, PlanResult, PlanSettings, Recipe } from '@/types'
 
 const data: CalculatorData = { items: items as Item[], recipes: recipes as Recipe[] }
-const base: PlanSettings = { assemblerTier: 1, beltTier: 'yellow', moduleType: 'none' }
+const base: PlanSettings = {
+  assemblerTier: 1,
+  furnaceTier: 'electric',
+  beltTier: 'yellow',
+  moduleType: 'none',
+  importedItems: [],
+}
 
 function step(result: PlanResult, itemId: string) {
   const found = result.steps.find((s) => s.itemId === itemId)
@@ -69,6 +75,30 @@ describe('calculatePlan', () => {
     expect(step(result, 'plastic-bar').beltCount).toBeCloseTo(1)
     expect(step(result, 'petroleum-gas').beltCount).toBe(0)
     expect(raw(result, 'crude-oil')).toBeGreaterThan(0)
+  })
+
+  it('uses the chosen furnace with its own speed, fuel and pollution', () => {
+    const electric = calculatePlan('iron-plate', 75, base, data)
+    const stone = calculatePlan('iron-plate', 75, { ...base, furnaceTier: 'stone' }, data)
+    // A stone furnace has half the speed of an electric one.
+    expect(step(stone, 'iron-plate').machineCount).toBeCloseTo(4)
+    expect(step(stone, 'iron-plate').machineId).toBe('stone-furnace')
+    // It burns coal instead of using electricity: 4 x 90 kW = 5.4 coal per minute.
+    expect(stone.totalPowerKw).toBe(0)
+    expect(raw(stone, 'coal')).toBeCloseTo(5.4)
+    // 4 stone furnaces x 2 pollution against 2 electric furnaces x 1.
+    expect(stone.totalPollution).toBeCloseTo(8)
+    expect(electric.totalPollution).toBeCloseTo(2)
+  })
+
+  it('treats imported items as inputs instead of crafting them', () => {
+    const result = calculatePlan('electronic-circuit', 60, { ...base, importedItems: ['copper-cable'] }, data)
+    expect(result.steps.some((s) => s.itemId === 'copper-cable')).toBe(false)
+    expect(raw(result, 'copper-cable')).toBeCloseTo(180)
+    expect(raw(result, 'copper-ore')).toBe(0)
+    // Importing the target itself makes no sense, so it is ignored.
+    const self = calculatePlan('copper-cable', 60, { ...base, importedItems: ['copper-cable'] }, data)
+    expect(self.steps.some((s) => s.itemId === 'copper-cable')).toBe(true)
   })
 
   it('stops on cyclic recipes instead of recursing forever', () => {
