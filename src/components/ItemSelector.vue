@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRecipesStore } from '@/stores/recipes'
+import { itemIconUrl } from '@/utils/icons'
 
 // Autocomplete for picking an item. It supports v-model, so the parent
 // decides where the chosen id is stored (a store on one page, a ref on another).
@@ -27,11 +28,10 @@ const recipesStore = useRecipesStore()
 const options = computed(() => {
   const items = props.includeRaw ? recipesStore.items : recipesStore.craftableItems
   return items
-    .map((item) => ({ value: item.id, title: recipesStore.itemName(item.id), icon: item.icon }))
+    .map((item) => ({ value: item.id, title: recipesStore.itemName(item.id), icon: itemIconUrl(item.id) }))
     .sort((a, b) => a.title.localeCompare(b.title))
 })
 
-const selectedIcon = computed(() => options.value.find((option) => option.value === model.value)?.icon)
 </script>
 
 <template>
@@ -40,12 +40,25 @@ const selectedIcon = computed(() => options.value.find((option) => option.value 
     :items="options"
     :label="label ?? t('itemSelector.label')"
     :error-messages="errorMessages"
-    :prepend-inner-icon="selectedIcon ?? 'mdi-magnify'"
     auto-select-first
     clearable
   >
+    <template #prepend-inner>
+      <img v-if="model" :src="itemIconUrl(model)" alt="" width="24" height="24" />
+      <v-icon v-else icon="mdi-magnify" />
+    </template>
     <template #item="{ props: itemProps, item }">
-      <v-list-item v-bind="itemProps" :prepend-icon="item.raw.icon" />
+      <v-list-item v-bind="itemProps">
+        <template #prepend>
+          <img :src="item.raw.icon" alt="" width="28" height="28" class="item-selector__icon" loading="lazy" />
+        </template>
+      </v-list-item>
     </template>
   </v-autocomplete>
 </template>
+
+<style scoped>
+.item-selector__icon {
+  margin-right: 12px;
+}
+</style>
