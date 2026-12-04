@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import en from '@/locales/en.json'
 import sk from '@/locales/sk.json'
-import items from '@/data/items.json'
+import baseItems from '@/data/base/items.json'
+import spaceAgeItems from '@/data/space-age/items.json'
 
 type Messages = { [key: string]: string | Messages }
 
@@ -17,7 +18,8 @@ describe('locales', () => {
     expect(keys(sk).sort()).toEqual(keys(en).sort())
   })
 
-  it('translate every item', () => {
+  it('translate every item of both games', () => {
+    const items = [...baseItems, ...spaceAgeItems]
     const translated = new Set(Object.keys(sk.items))
     const missing = items.filter((item) => !translated.has(item.id)).map((item) => item.id)
     expect(missing).toEqual([])
