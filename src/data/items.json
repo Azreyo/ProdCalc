@@ -22,5 +22,14 @@
   { "id": "lubricant", "name": "Lubricant", "icon": "mdi-oil", "category": "fluid", "isRaw": false, "isFluid": true },
   { "id": "solid-fuel", "name": "Solid fuel", "icon": "mdi-fuel", "category": "intermediate", "isRaw": false, "isFluid": false },
   { "id": "rocket-fuel", "name": "Rocket fuel", "icon": "mdi-rocket-launch-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
-  { "id": "battery", "name": "Battery", "icon": "mdi-battery-outline", "category": "intermediate", "isRaw": false, "isFluid": false }
+  { "id": "battery", "name": "Battery", "icon": "mdi-battery-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "electronic-circuit", "name": "Electronic circuit", "icon": "mdi-chip", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "advanced-circuit", "name": "Advanced circuit", "icon": "mdi-memory", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "processing-unit", "name": "Processing unit", "icon": "mdi-cpu-64-bit", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "engine-unit", "name": "Engine unit", "icon": "mdi-engine-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "electric-engine-unit", "name": "Electric engine unit", "icon": "mdi-engine", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "flying-robot-frame", "name": "Flying robot frame", "icon": "mdi-quadcopter", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "low-density-structure", "name": "Low density structure", "icon": "mdi-grid", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "speed-module", "name": "Speed module", "icon": "mdi-expansion-card-variant", "category": "production", "isRaw": false, "isFluid": false },
+  { "id": "productivity-module", "name": "Productivity module", "icon": "mdi-expansion-card", "category": "production", "isRaw": false, "isFluid": false }
 ]

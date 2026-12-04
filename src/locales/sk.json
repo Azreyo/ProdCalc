@@ -58,7 +58,16 @@
     "lubricant": "Mazivo",
     "solid-fuel": "Tuhé palivo",
     "rocket-fuel": "Raketové palivo",
-    "battery": "Batéria"
+    "battery": "Batéria",
+    "electronic-circuit": "Elektronický obvod",
+    "advanced-circuit": "Pokročilý obvod",
+    "processing-unit": "Procesorová jednotka",
+    "engine-unit": "Motor",
+    "electric-engine-unit": "Elektromotor",
+    "flying-robot-frame": "Rám lietajúceho robota",
+    "low-density-structure": "Ľahká konštrukcia",
+    "speed-module": "Modul rýchlosti",
+    "productivity-module": "Modul produktivity"
   },
   "recipes": {
     "basic-oil-processing": "Základné spracovanie ropy",

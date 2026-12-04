@@ -58,7 +58,16 @@
     "lubricant": "Lubricant",
     "solid-fuel": "Solid fuel",
     "rocket-fuel": "Rocket fuel",
-    "battery": "Battery"
+    "battery": "Battery",
+    "electronic-circuit": "Electronic circuit",
+    "advanced-circuit": "Advanced circuit",
+    "processing-unit": "Processing unit",
+    "engine-unit": "Engine unit",
+    "electric-engine-unit": "Electric engine unit",
+    "flying-robot-frame": "Flying robot frame",
+    "low-density-structure": "Low density structure",
+    "speed-module": "Speed module",
+    "productivity-module": "Productivity module"
   },
   "recipes": {
     "basic-oil-processing": "Basic oil processing",
