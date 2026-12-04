@@ -62,7 +62,7 @@ const name = computed(() => recipesStore.itemName(props.itemId))
 }
 
 .item-icon__name {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .item-icon--link .item-icon__name {

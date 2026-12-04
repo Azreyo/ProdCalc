@@ -104,8 +104,8 @@ function onCalculate(): void {
 }
 
 .recipe-card__body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   flex: 1;
 }
@@ -135,11 +135,5 @@ function onCalculate(): void {
   flex: none;
   min-width: 28px;
   text-align: right;
-}
-
-@media (max-width: 420px) {
-  .recipe-card__body {
-    grid-template-columns: 1fr;
-  }
 }
 </style>
