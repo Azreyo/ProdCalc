@@ -5,6 +5,7 @@ import type {
   AssemblerTier,
   BeltTier,
   FurnaceTier,
+  GameMode,
   LocaleCode,
   ModuleType,
   PlanSettings,
@@ -19,6 +20,8 @@ export const ALL_TABLE_COLUMNS: TableColumn[] = ['power', 'belts', 'pollution']
 export const useSettingsStore = defineStore(
   'settings',
   () => {
+    /** Which game's recipes the whole app works with. */
+    const gameMode = ref<GameMode>('base')
     const assemblerTier = ref<AssemblerTier>(2)
     const furnaceTier = ref<FurnaceTier>('electric')
     const beltTier = ref<BeltTier>('yellow')
@@ -47,6 +50,7 @@ export const useSettingsStore = defineStore(
     })
 
     function reset(): void {
+      gameMode.value = 'base'
       assemblerTier.value = 2
       furnaceTier.value = 'electric'
       beltTier.value = 'yellow'
@@ -56,7 +60,7 @@ export const useSettingsStore = defineStore(
       visibleColumns.value = [...ALL_TABLE_COLUMNS]
     }
 
-    return { assemblerTier, furnaceTier, beltTier, moduleType, theme, locale, visibleColumns, planDefaults, reset }
+    return { gameMode, assemblerTier, furnaceTier, beltTier, moduleType, theme, locale, visibleColumns, planDefaults, reset }
   },
   { persist: true },
 )
