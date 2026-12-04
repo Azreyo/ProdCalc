@@ -8,6 +8,7 @@ import type {
   PlanResult,
   PlanSettings,
   PlanStep,
+  PlanTreeNode,
   PlanWarning,
   Recipe,
 } from '@/types'
@@ -174,6 +175,80 @@ function toStep(itemId: string, rate: number, settings: PlanSettings, lookup: Lo
     pollutionPerMinute: wholeMachines(machineCount) * pollution,
     beltCount: lookup.fluidIds.has(itemId) ? 0 : rate / BELTS[settings.beltTier].itemsPerMinute,
   }
+}
+
+/**
+ * Builds the recipe tree of one item. It follows the same rules as `expand`,
+ * but keeps every branch separate instead of adding the rates together.
+ */
+function toTreeNode(
+  itemId: string,
+  rate: number,
+  settings: PlanSettings,
+  lookup: Lookup,
+  path: Set<string>,
+): PlanTreeNode {
+  const leaf = (kind: PlanTreeNode['kind']): PlanTreeNode => ({
+    itemId,
+    ratePerMinute: rate,
+    kind,
+    machineId: null,
+    machineCount: 0,
+    children: [],
+  })
+
+  if (lookup.rawIds.has(itemId)) {
+    return leaf('raw')
+  }
+  if (path.size > 0 && settings.importedItems.includes(itemId)) {
+    return leaf('imported')
+  }
+  const recipe = lookup.recipeByProduct.get(itemId)
+  if (!recipe) {
+    return leaf('raw')
+  }
+  if (path.has(itemId)) {
+    return leaf('cycle')
+  }
+
+  const machine = machineOf(recipe, settings, lookup)
+  const module = moduleFor(recipe, settings)
+  const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, module))
+  const speed = machine.craftingSpeed * Math.max(0.2, 1 + machine.moduleSlots * module.speed)
+
+  path.add(itemId)
+  const children = recipe.ingredients.map((ingredient) =>
+    toTreeNode(ingredient.id, crafts * ingredient.amount, settings, lookup, path),
+  )
+  path.delete(itemId)
+
+  return {
+    itemId,
+    ratePerMinute: rate,
+    kind: 'craft',
+    machineId: machine.id,
+    machineCount: crafts / ((60 / recipe.time) * speed),
+    children,
+  }
+}
+
+/**
+ * The recipe tree for `ratePerMinute` of `targetItemId`, or null for invalid
+ * input. The numbers of a node match the plan when the item is used once.
+ */
+export function buildPlanTree(
+  targetItemId: string,
+  ratePerMinute: number,
+  settings: PlanSettings,
+  data: CalculatorData,
+): PlanTreeNode | null {
+  if (!Number.isFinite(ratePerMinute) || ratePerMinute <= 0) {
+    return null
+  }
+  if (!data.items.some((item) => item.id === targetItemId)) {
+    return null
+  }
+  return toTreeNode(targetItemId, ratePerMinute, settings, buildLookup(data), new Set())
 }
 
 function toSortedRates(map: Map<string, number>): ItemRate[] {

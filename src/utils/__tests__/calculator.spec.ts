@@ -3,7 +3,7 @@ import items from '@/data/base/items.json'
 import recipes from '@/data/base/recipes.json'
 import spaceAgeItems from '@/data/space-age/items.json'
 import spaceAgeRecipes from '@/data/space-age/recipes.json'
-import { calculatePlan } from '@/utils/calculator'
+import { buildPlanTree, calculatePlan } from '@/utils/calculator'
 import type { CalculatorData, Item, PlanResult, PlanSettings, Recipe } from '@/types'
 
 const data: CalculatorData = { items: items as Item[], recipes: recipes as Recipe[] }
@@ -149,6 +149,23 @@ describe('calculatePlan', () => {
     const result = calculatePlan('a', 10, base, cyclic)
     expect(result.steps).toHaveLength(2)
     expect(result.warnings).toEqual([{ code: 'cycle', itemId: 'a' }])
+  })
+
+  it('builds a recipe tree with one node per use of an item', () => {
+    const tree = buildPlanTree('automation-science-pack', 60, base, data)
+    expect(tree?.kind).toBe('craft')
+    expect(tree?.machineCount).toBeCloseTo(10)
+    expect(tree?.children.map((child) => child.itemId)).toEqual(['copper-plate', 'iron-gear-wheel'])
+    // gear wheel -> iron plate -> iron ore
+    const ore = tree?.children[1]?.children[0]?.children[0]
+    expect(ore?.itemId).toBe('iron-ore')
+    expect(ore?.kind).toBe('raw')
+    expect(ore?.ratePerMinute).toBeCloseTo(120)
+    // Imported items end their branch.
+    const imported = buildPlanTree('automation-science-pack', 60, { ...base, importedItems: ['iron-gear-wheel'] }, data)
+    expect(imported?.children[1]?.kind).toBe('imported')
+    expect(imported?.children[1]?.children).toHaveLength(0)
+    expect(buildPlanTree('does-not-exist', 60, base, data)).toBeNull()
   })
 
   it('returns an empty result for invalid input', () => {
