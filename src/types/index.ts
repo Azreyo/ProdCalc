@@ -18,8 +18,6 @@ export interface Item {
   id: string
   /** English name, used as a fallback; the UI shows the translated name. */
   name: string
-  /** Material Design icon name used as a simple placeholder icon. */
-  icon: string
   category: ItemCategory
   /** Raw resources are the leaves of the recipe tree. */
   isRaw: boolean

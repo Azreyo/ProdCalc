@@ -74,8 +74,8 @@ describe('calculatePlan', () => {
   it('stops on cyclic recipes instead of recursing forever', () => {
     const cyclic: CalculatorData = {
       items: [
-        { id: 'a', name: 'A', icon: '', category: 'intermediate', isRaw: false, isFluid: false },
-        { id: 'b', name: 'B', icon: '', category: 'intermediate', isRaw: false, isFluid: false },
+        { id: 'a', name: 'A', category: 'intermediate', isRaw: false, isFluid: false },
+        { id: 'b', name: 'B', category: 'intermediate', isRaw: false, isFluid: false },
       ],
       recipes: [
         { id: 'a', name: 'A', category: 'intermediate', time: 1, ingredients: [{ id: 'b', amount: 1 }], products: [{ id: 'a', amount: 1 }], machineType: 'assembler' },

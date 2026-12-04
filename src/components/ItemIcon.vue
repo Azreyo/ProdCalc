@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useRecipesStore } from '@/stores/recipes'
+import { itemIconUrl } from '@/utils/icons'
 
-// Icon tile plus the item name. The smallest building block of the UI:
+// Game icon in an inventory-style slot plus the item name. The smallest building block of the UI:
 // every other component shows items through it, so they look the same everywhere.
 interface Props {
   itemId: string
@@ -31,7 +32,8 @@ const name = computed(() => recipesStore.itemName(props.itemId))
     :class="{ 'item-icon--link': link }"
   >
     <span class="item-icon__tile" aria-hidden="true">
-      <v-icon :icon="item?.icon ?? 'mdi-help'" size="18" />
+      <img v-if="item" :src="itemIconUrl(itemId)" alt="" width="32" height="32" loading="lazy" />
+      <v-icon v-else icon="mdi-help" size="18" />
     </span>
     <span :class="hideName ? 'sr-only' : 'item-icon__name'">{{ name }}</span>
   </component>
@@ -53,11 +55,12 @@ const name = computed(() => recipesStore.itemName(props.itemId))
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: rgb(var(--v-theme-surface-light));
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--slot-bg);
+  border: var(--frame-border);
+  box-shadow: var(--slot-shadow);
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 

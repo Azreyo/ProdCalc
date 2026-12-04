@@ -1,0 +1,8 @@
+// Icons are static files in `public/`, named after the item id. BASE_URL keeps
+// the path right both locally and under /ProdCalc/ on GitHub Pages.
+
+export function itemIconUrl(itemId: string): string {
+  return `${import.meta.env.BASE_URL}icons/${itemId}.png`
+}
+
+export const TIME_ICON_URL = `${import.meta.env.BASE_URL}ui/time.png`
