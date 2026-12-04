@@ -36,6 +36,8 @@ export type FurnaceTier = 'stone' | 'steel' | 'electric'
 export type EnergySource = 'electric' | 'burner' | 'nutrients'
 /** Optional columns of the production table the user can hide. */
 export type TableColumn = 'power' | 'belts' | 'pollution'
+/** How the production steps are shown: merged in a table, or as a recipe tree. */
+export type StepsView = 'table' | 'tree'
 /** The turbo belt exists only in Space Age. */
 export type BeltTier = 'yellow' | 'red' | 'blue' | 'turbo'
 export type ModuleType = 'none' | 'speed' | 'productivity'
@@ -124,6 +126,23 @@ export interface PlanStep {
   fuelKw: number
   pollutionPerMinute: number
   beltCount: number
+}
+
+/** Why a tree node has no children of its own. */
+export type PlanTreeNodeKind = 'craft' | 'raw' | 'imported' | 'cycle'
+
+/**
+ * One node of the recipe tree. Unlike the steps of a plan, tree nodes are not
+ * merged: an item needed in two places appears twice, each with its own rate.
+ */
+export interface PlanTreeNode {
+  itemId: string
+  ratePerMinute: number
+  kind: PlanTreeNodeKind
+  /** Machine that crafts the item; null for nodes that are not crafted. */
+  machineId: string | null
+  machineCount: number
+  children: PlanTreeNode[]
 }
 
 export interface ItemRate {
