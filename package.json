@@ -15,8 +15,7 @@
     "lint:eslint": "eslint . --fix --cache"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.0",
-    "@fontsource/barlow-semi-condensed": "^5.3.0",
+    "@fontsource/titillium-web": "^5.3.0",
     "@mdi/font": "^7.4.47",
     "pinia": "^4.0.3",
     "pinia-plugin-persistedstate": "^4.7.1",
