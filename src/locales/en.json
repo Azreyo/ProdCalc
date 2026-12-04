@@ -48,7 +48,21 @@
     "iron-gear-wheel": "Iron gear wheel",
     "copper-cable": "Copper cable",
     "iron-stick": "Iron stick",
-    "pipe": "Pipe"
+    "pipe": "Pipe",
+    "petroleum-gas": "Petroleum gas",
+    "heavy-oil": "Heavy oil",
+    "light-oil": "Light oil",
+    "plastic-bar": "Plastic bar",
+    "sulfur": "Sulfur",
+    "sulfuric-acid": "Sulfuric acid",
+    "lubricant": "Lubricant",
+    "solid-fuel": "Solid fuel",
+    "rocket-fuel": "Rocket fuel",
+    "battery": "Battery"
   },
-  "recipes": {}
+  "recipes": {
+    "basic-oil-processing": "Basic oil processing",
+    "advanced-oil-processing": "Advanced oil processing",
+    "heavy-oil-cracking": "Heavy oil cracking"
+  }
 }

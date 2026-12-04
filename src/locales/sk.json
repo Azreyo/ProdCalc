@@ -48,7 +48,21 @@
     "iron-gear-wheel": "Ozubené koleso",
     "copper-cable": "Medený kábel",
     "iron-stick": "Železná tyč",
-    "pipe": "Potrubie"
+    "pipe": "Potrubie",
+    "petroleum-gas": "Ropný plyn",
+    "heavy-oil": "Ťažký olej",
+    "light-oil": "Ľahký olej",
+    "plastic-bar": "Plast",
+    "sulfur": "Síra",
+    "sulfuric-acid": "Kyselina sírová",
+    "lubricant": "Mazivo",
+    "solid-fuel": "Tuhé palivo",
+    "rocket-fuel": "Raketové palivo",
+    "battery": "Batéria"
   },
-  "recipes": {}
+  "recipes": {
+    "basic-oil-processing": "Základné spracovanie ropy",
+    "advanced-oil-processing": "Pokročilé spracovanie ropy",
+    "heavy-oil-cracking": "Krakovanie ťažkého oleja"
+  }
 }

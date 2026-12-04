@@ -12,5 +12,15 @@
   { "id": "iron-gear-wheel", "name": "Iron gear wheel", "icon": "mdi-cog-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
   { "id": "copper-cable", "name": "Copper cable", "icon": "mdi-cable-data", "category": "intermediate", "isRaw": false, "isFluid": false },
   { "id": "iron-stick", "name": "Iron stick", "icon": "mdi-slash-forward", "category": "intermediate", "isRaw": false, "isFluid": false },
-  { "id": "pipe", "name": "Pipe", "icon": "mdi-pipe", "category": "intermediate", "isRaw": false, "isFluid": false }
+  { "id": "pipe", "name": "Pipe", "icon": "mdi-pipe", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "petroleum-gas", "name": "Petroleum gas", "icon": "mdi-gas-cylinder", "category": "fluid", "isRaw": false, "isFluid": true },
+  { "id": "heavy-oil", "name": "Heavy oil", "icon": "mdi-barrel-outline", "category": "fluid", "isRaw": false, "isFluid": true },
+  { "id": "light-oil", "name": "Light oil", "icon": "mdi-barrel-outline", "category": "fluid", "isRaw": false, "isFluid": true },
+  { "id": "plastic-bar", "name": "Plastic bar", "icon": "mdi-shape-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "sulfur", "name": "Sulfur", "icon": "mdi-flask-round-bottom-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "sulfuric-acid", "name": "Sulfuric acid", "icon": "mdi-flask-outline", "category": "fluid", "isRaw": false, "isFluid": true },
+  { "id": "lubricant", "name": "Lubricant", "icon": "mdi-oil", "category": "fluid", "isRaw": false, "isFluid": true },
+  { "id": "solid-fuel", "name": "Solid fuel", "icon": "mdi-fuel", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "rocket-fuel", "name": "Rocket fuel", "icon": "mdi-rocket-launch-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "battery", "name": "Battery", "icon": "mdi-battery-outline", "category": "intermediate", "isRaw": false, "isFluid": false }
 ]
