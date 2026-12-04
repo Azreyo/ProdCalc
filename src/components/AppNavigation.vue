@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { SUPPORTED_LOCALES } from '@/plugins/i18n'
 import { useSettingsStore } from '@/stores/settings'
@@ -55,17 +56,16 @@ const isDark = computed({
       <span class="app-nav__tagline text-muted">{{ t('app.tagline') }}</span>
     </div>
 
-    <v-list nav density="compact" color="primary" class="app-nav__list">
-      <v-list-item
-        v-for="link in links"
-        :key="link.to.name"
-        :to="link.to"
-        :prepend-icon="link.icon"
-        :title="link.title"
-        :exact="link.to.name === 'home'"
-        rounded="lg"
-      />
-    </v-list>
+    <!-- A plain list of links: the simplest markup that assistive technology
+         reads correctly. RouterLink marks the current page with aria-current. -->
+    <ul class="app-nav__list">
+      <li v-for="link in links" :key="link.to.name">
+        <RouterLink :to="link.to" class="app-nav__link" @click="drawer = false">
+          <v-icon :icon="link.icon" size="20" aria-hidden="true" />
+          <span>{{ link.title }}</span>
+        </RouterLink>
+      </li>
+    </ul>
 
     <template #append>
       <div class="app-nav__prefs">
@@ -119,7 +119,44 @@ const isDark = computed({
 }
 
 .app-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
   padding: 8px;
+  list-style: none;
+}
+
+.app-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 120ms var(--ease);
+}
+
+.app-nav__link .v-icon {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.app-nav__link:hover {
+  background: rgba(var(--v-theme-on-surface), 0.06);
+}
+
+/* The current page: a surface step, the accent colour and a heavier weight. */
+.app-nav__link[aria-current='page'] {
+  background: rgba(var(--v-theme-primary), 0.12);
+  color: rgb(var(--v-theme-primary));
+  font-weight: 500;
+}
+
+.app-nav__link[aria-current='page'] .v-icon {
+  color: inherit;
 }
 
 .app-nav__prefs {
