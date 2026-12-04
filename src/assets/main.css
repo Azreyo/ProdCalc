@@ -103,3 +103,10 @@ h3 {
 .belt-dot--blue {
   background: #2f7fc2;
 }
+
+/* Responsive grid for cards: as many equal columns as fit. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
