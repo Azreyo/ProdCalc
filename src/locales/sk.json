@@ -130,7 +130,8 @@
     "assembler": "Montážny stroj",
     "assemblerTier": "Montážny stroj {tier}",
     "belt": "Typ pásu",
-    "modules": "Moduly"
+    "modules": "Moduly",
+    "furnace": "Pec"
   },
   "itemSelector": {
     "label": "Produkt"
@@ -149,7 +150,11 @@
     "machines": "Stroje",
     "power": "Príkon",
     "belts": "Pásy",
-    "pipe": "potrubie"
+    "pipe": "potrubie",
+    "pollution": "Znečistenie",
+    "actions": "Akcie",
+    "fuel": "palivo",
+    "import": "Dovážať položku {item}"
   },
   "summary": {
     "title": "Súhrn",
@@ -164,7 +169,11 @@
     "warnings": {
       "cycle": "Recept pre položku {item} tvorí cyklus, preto sa počíta ako surovina",
       "unknown-item": "Položka {item} nemá recept"
-    }
+    },
+    "pollution": "Znečistenie",
+    "perMinute": "za minútu",
+    "produce": "Vyrábať tu",
+    "fuelNote": "Uhlie zahŕňa {value} / min ako palivo pre pece"
   },
   "planCard": {
     "rate": "{rate} / min",
@@ -193,7 +202,8 @@
     "same": "rovnako",
     "planA": "Plán A",
     "planB": "Plán B",
-    "steps": "Výrobné kroky plánu {name}"
+    "steps": "Výrobné kroky plánu {name}",
+    "pollution": "Znečistenie za minútu"
   },
   "pages": {
     "home": {
@@ -222,7 +232,12 @@
       "emptyTitle": "Vyber produkt",
       "emptyText": "Vyber, čo chceš vyrábať, a zadaj rýchlosť za minútu",
       "invalidTitle": "Neplatná rýchlosť",
-      "defaultName": "{item} {rate}/min"
+      "defaultName": "{item} {rate}/min",
+      "customize": "Prispôsobenie",
+      "columns": "Stĺpce tabuľky",
+      "imported": "Dovážané položky",
+      "importedHint": "Položky, ktoré linka nevyrába a dostáva hotové. Pridáš ich ikonou dovozu v tabuľke výrobných krokov",
+      "stopImport": "Prestať dovážať položku {item}"
     },
     "catalog": {
       "title": "Katalóg receptov",

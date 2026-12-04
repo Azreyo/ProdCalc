@@ -130,7 +130,8 @@
     "assembler": "Assembling machine",
     "assemblerTier": "Assembling machine {tier}",
     "belt": "Belt type",
-    "modules": "Modules"
+    "modules": "Modules",
+    "furnace": "Furnace"
   },
   "itemSelector": {
     "label": "Product"
@@ -149,7 +150,11 @@
     "machines": "Machines",
     "power": "Power",
     "belts": "Belts",
-    "pipe": "pipe"
+    "pipe": "pipe",
+    "pollution": "Pollution",
+    "actions": "Actions",
+    "fuel": "fuel",
+    "import": "Import {item}"
   },
   "summary": {
     "title": "Summary",
@@ -164,7 +169,11 @@
     "warnings": {
       "cycle": "The recipe for {item} forms a cycle, so it is counted as a raw resource",
       "unknown-item": "Item {item} has no recipe"
-    }
+    },
+    "pollution": "Pollution",
+    "perMinute": "per minute",
+    "produce": "Craft here",
+    "fuelNote": "Coal includes {value} / min as fuel for furnaces"
   },
   "planCard": {
     "rate": "{rate} / min",
@@ -193,7 +202,8 @@
     "same": "same",
     "planA": "Plan A",
     "planB": "Plan B",
-    "steps": "Production steps of plan {name}"
+    "steps": "Production steps of plan {name}",
+    "pollution": "Pollution per minute"
   },
   "pages": {
     "home": {
@@ -222,7 +232,12 @@
       "emptyTitle": "Pick a product",
       "emptyText": "Choose what to produce and enter a rate per minute",
       "invalidTitle": "Invalid rate",
-      "defaultName": "{item} {rate}/min"
+      "defaultName": "{item} {rate}/min",
+      "customize": "Customize",
+      "columns": "Table columns",
+      "imported": "Imported items",
+      "importedHint": "Items the line does not craft and gets ready-made. Add them with the import icon in the production steps table",
+      "stopImport": "Stop importing {item}"
     },
     "catalog": {
       "title": "Recipe catalog",
