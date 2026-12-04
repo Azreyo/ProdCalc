@@ -89,8 +89,10 @@ const TREND_ICONS = { less: 'mdi-arrow-down', more: 'mdi-arrow-up', same: 'mdi-e
             </th>
             <td class="comparison__num numeric">{{ value(row, row.a) }}</td>
             <td class="comparison__bars" aria-hidden="true">
-              <span class="comparison__bar comparison__bar--a"><span :style="{ width: bar(row, row.a) }" /></span>
-              <span class="comparison__bar comparison__bar--b"><span :style="{ width: bar(row, row.b) }" /></span>
+              <div class="comparison__pair">
+                <span class="comparison__bar comparison__bar--a"><span :style="{ width: bar(row, row.a) }" /></span>
+                <span class="comparison__bar comparison__bar--b"><span :style="{ width: bar(row, row.b) }" /></span>
+              </div>
             </td>
             <td class="numeric">{{ value(row, row.b) }}</td>
             <td :class="`comparison__delta comparison__delta--${trend(row)}`">
@@ -170,12 +172,10 @@ const TREND_ICONS = { less: 'mdi-arrow-down', more: 'mdi-arrow-up', same: 'mdi-e
 }
 
 /* Mirrored bars: A grows to the left of the centre line, B to the right. */
-td.comparison__bars {
+.comparison__pair {
   display: flex;
   align-items: center;
   gap: 2px;
-  border-bottom: 0;
-  height: 56px;
 }
 
 .comparison__bar {
