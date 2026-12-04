@@ -5,6 +5,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import PlanSettingsForm from '@/components/PlanSettingsForm.vue'
 import { SUPPORTED_LOCALES } from '@/plugins/i18n'
+import { GAME_MODES } from '@/stores/recipes'
 import { useSettingsStore } from '@/stores/settings'
 import type { ThemeName } from '@/types'
 
@@ -18,6 +19,7 @@ const resetMessage = ref(false)
 
 const THEMES: ThemeName[] = ['light', 'dark']
 const themeOptions = computed(() => THEMES.map((value) => ({ value, title: t(`theme.${value}`) })))
+const gameModeOptions = computed(() => GAME_MODES.map((value) => ({ value, title: t(`gameMode.${value}`) })))
 const localeOptions = computed(() => SUPPORTED_LOCALES.map((value) => ({ value, title: t(`language.${value}`) })))
 
 function onReset(): void {
@@ -40,6 +42,10 @@ function onReset(): void {
       </v-card>
 
       <v-card class="settings__card">
+        <h2>{{ t('gameMode.label') }}</h2>
+        <p class="text-muted">{{ t('gameMode.hint') }}</p>
+        <v-select v-model="settingsStore.gameMode" :items="gameModeOptions" :label="t('gameMode.label')" />
+
         <h2>{{ t('pages.settings.appearance') }}</h2>
         <v-select v-model="settingsStore.theme" :items="themeOptions" :label="t('theme.label')" />
         <v-select v-model="settingsStore.locale" :items="localeOptions" :label="t('language.label')" />
