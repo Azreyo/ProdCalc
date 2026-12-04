@@ -182,29 +182,6 @@ h3 {
   border: 0;
 }
 
-/* Belt tiers are told apart by colour in the game. The dot repeats that
-   colour, but the tier name is always written next to it. */
-.belt-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--v-border-color), 0.5);
-}
-
-.belt-dot--yellow {
-  background: #d9a514;
-}
-
-.belt-dot--red {
-  background: #c2402e;
-}
-
-.belt-dot--blue {
-  background: #2f7fc2;
-}
-
 /* Responsive grid for cards: as many equal columns as fit. */
 .card-grid {
   display: grid;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import GameIcon from '@/components/GameIcon.vue'
 import ItemIcon from '@/components/ItemIcon.vue'
 import { useFormat } from '@/composables/useFormat'
 import { BELTS, BELT_TILES_PER_LANE } from '@/data/machines'
@@ -59,7 +60,7 @@ const rawRows = computed(() =>
         <dd class="numeric">
           {{ num(result.totalBelts, 2) }}
           <span class="summary__unit">
-            <span class="belt-dot" :class="`belt-dot--${beltTier}`" aria-hidden="true" />{{ t(`belt.${beltTier}`) }}
+            <GameIcon :item-id="BELTS[beltTier].itemId" :size="20" class="summary__belt" />{{ t(`belt.${beltTier}`) }}
           </span>
         </dd>
       </div>
@@ -149,6 +150,10 @@ const rawRows = computed(() =>
   font-family: var(--font-text);
   font-size: 0.875rem;
   font-weight: 400;
+}
+
+.summary__belt {
+  margin-right: 6px;
 }
 
 .summary__columns {
