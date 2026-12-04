@@ -1,15 +1,43 @@
 // Shared domain types. Everything the stores, the calculator and the
 // components exchange is described here, so the data model lives in one place.
 
-export type MachineType = 'assembler' | 'furnace' | 'chemical-plant' | 'oil-refinery'
-export type ItemCategory = 'raw' | 'fluid' | 'intermediate' | 'science' | 'logistics' | 'production'
+/** The classic game, or the game with the Space Age expansion and its recipes. */
+export type GameMode = 'base' | 'space-age'
+export type MachineType =
+  | 'assembler'
+  | 'furnace'
+  | 'chemical-plant'
+  | 'oil-refinery'
+  | 'centrifuge'
+  | 'rocket-silo'
+  // Space Age machines
+  | 'foundry'
+  | 'electromagnetic-plant'
+  | 'biochamber'
+  | 'cryogenic-plant'
+  | 'crusher'
+  | 'captive-biter-spawner'
+  | 'recycler'
+export type ItemCategory =
+  | 'raw'
+  | 'fluid'
+  | 'intermediate'
+  | 'science'
+  | 'logistics'
+  | 'production'
+  | 'combat'
+  | 'space'
 export type AssemblerTier = 1 | 2 | 3
 export type FurnaceTier = 'stone' | 'steel' | 'electric'
-/** Burner machines use fuel (coal) instead of electricity. */
-export type EnergySource = 'electric' | 'burner'
+/**
+ * Burner machines use fuel (coal) instead of electricity. Biological machines
+ * are fed nutrients; the calculator counts neither power nor coal for them.
+ */
+export type EnergySource = 'electric' | 'burner' | 'nutrients'
 /** Optional columns of the production table the user can hide. */
 export type TableColumn = 'power' | 'belts' | 'pollution'
-export type BeltTier = 'yellow' | 'red' | 'blue'
+/** The turbo belt exists only in Space Age. */
+export type BeltTier = 'yellow' | 'red' | 'blue' | 'turbo'
 export type ModuleType = 'none' | 'speed' | 'productivity'
 export type ThemeName = 'light' | 'dark'
 export type LocaleCode = 'sk' | 'en'
@@ -39,6 +67,8 @@ export interface Recipe {
   ingredients: ItemAmount[]
   products: ItemAmount[]
   machineType: MachineType
+  /** Whether the game accepts productivity modules for this recipe. */
+  allowProductivity: boolean
 }
 
 export interface Machine {
@@ -51,6 +81,8 @@ export interface Machine {
   powerKw: number
   energySource: EnergySource
   moduleSlots: number
+  /** Productivity built into the machine: 0.5 = +50 % output. */
+  baseProductivity: number
   /** Pollution per minute of one working machine. */
   pollutionPerMinute: number
 }
@@ -130,6 +162,8 @@ export interface SavedPlan {
   targetItemId: string
   ratePerMinute: number
   settings: PlanSettings
+  /** The game the plan was made for; its recipes are used to calculate it. */
+  gameMode: GameMode
   /** ISO date string. */
   createdAt: string
 }
