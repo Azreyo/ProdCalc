@@ -83,7 +83,16 @@
     "chemical-plant": "Chemická továreň",
     "oil-refinery": "Ropná rafinéria",
     "solar-panel": "Solárny panel",
-    "accumulator": "Akumulátor"
+    "accumulator": "Akumulátor",
+    "firearm-magazine": "Zásobník nábojov",
+    "piercing-rounds-magazine": "Zásobník priebojných nábojov",
+    "grenade": "Granát",
+    "automation-science-pack": "Automatizačný vedecký balíček",
+    "logistic-science-pack": "Logistický vedecký balíček",
+    "military-science-pack": "Vojenský vedecký balíček",
+    "chemical-science-pack": "Chemický vedecký balíček",
+    "production-science-pack": "Výrobný vedecký balíček",
+    "utility-science-pack": "Úžitkový vedecký balíček"
   },
   "recipes": {
     "basic-oil-processing": "Základné spracovanie ropy",

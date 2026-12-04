@@ -83,7 +83,16 @@
     "chemical-plant": "Chemical plant",
     "oil-refinery": "Oil refinery",
     "solar-panel": "Solar panel",
-    "accumulator": "Accumulator"
+    "accumulator": "Accumulator",
+    "firearm-magazine": "Firearm magazine",
+    "piercing-rounds-magazine": "Piercing rounds magazine",
+    "grenade": "Grenade",
+    "automation-science-pack": "Automation science pack",
+    "logistic-science-pack": "Logistic science pack",
+    "military-science-pack": "Military science pack",
+    "chemical-science-pack": "Chemical science pack",
+    "production-science-pack": "Production science pack",
+    "utility-science-pack": "Utility science pack"
   },
   "recipes": {
     "basic-oil-processing": "Basic oil processing",

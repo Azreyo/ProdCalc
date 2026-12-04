@@ -47,5 +47,14 @@
   { "id": "chemical-plant", "name": "Chemical plant", "icon": "mdi-flask-outline", "category": "production", "isRaw": false, "isFluid": false },
   { "id": "oil-refinery", "name": "Oil refinery", "icon": "mdi-barrel", "category": "production", "isRaw": false, "isFluid": false },
   { "id": "solar-panel", "name": "Solar panel", "icon": "mdi-solar-panel", "category": "production", "isRaw": false, "isFluid": false },
-  { "id": "accumulator", "name": "Accumulator", "icon": "mdi-car-battery", "category": "production", "isRaw": false, "isFluid": false }
+  { "id": "accumulator", "name": "Accumulator", "icon": "mdi-car-battery", "category": "production", "isRaw": false, "isFluid": false },
+  { "id": "firearm-magazine", "name": "Firearm magazine", "icon": "mdi-ammunition", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "piercing-rounds-magazine", "name": "Piercing rounds magazine", "icon": "mdi-ammunition", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "grenade", "name": "Grenade", "icon": "mdi-bomb", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "automation-science-pack", "name": "Automation science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false },
+  { "id": "logistic-science-pack", "name": "Logistic science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false },
+  { "id": "military-science-pack", "name": "Military science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false },
+  { "id": "chemical-science-pack", "name": "Chemical science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false },
+  { "id": "production-science-pack", "name": "Production science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false },
+  { "id": "utility-science-pack", "name": "Utility science pack", "icon": "mdi-flask-outline", "category": "science", "isRaw": false, "isFluid": false }
 ]
