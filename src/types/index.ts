@@ -1,0 +1,134 @@
+// Shared domain types. Everything the stores, the calculator and the
+// components exchange is described here, so the data model lives in one place.
+
+export type MachineType = 'assembler' | 'furnace' | 'chemical-plant' | 'oil-refinery'
+export type ItemCategory = 'raw' | 'fluid' | 'intermediate' | 'science' | 'logistics' | 'production'
+export type AssemblerTier = 1 | 2 | 3
+export type BeltTier = 'yellow' | 'red' | 'blue'
+export type ModuleType = 'none' | 'speed' | 'productivity'
+export type ThemeName = 'light' | 'dark'
+export type LocaleCode = 'sk' | 'en'
+
+export interface ItemAmount {
+  id: string
+  amount: number
+}
+
+export interface Item {
+  id: string
+  /** English name, used as a fallback; the UI shows the translated name. */
+  name: string
+  /** Material Design icon name used as a simple placeholder icon. */
+  icon: string
+  category: ItemCategory
+  /** Raw resources are the leaves of the recipe tree. */
+  isRaw: boolean
+  /** Fluids travel in pipes, so they need no belts. */
+  isFluid: boolean
+}
+
+export interface Recipe {
+  id: string
+  name: string
+  category: ItemCategory
+  /** Crafting time in seconds at crafting speed 1. */
+  time: number
+  ingredients: ItemAmount[]
+  products: ItemAmount[]
+  machineType: MachineType
+}
+
+export interface Machine {
+  /** Same id as the item used to build the machine. */
+  id: string
+  name: string
+  type: MachineType
+  craftingSpeed: number
+  powerKw: number
+  moduleSlots: number
+}
+
+export interface Belt {
+  tier: BeltTier
+  /** Id of the belt item, used for the build cost. */
+  itemId: string
+  itemsPerMinute: number
+}
+
+/** Effect of a single module, as fractions (0.5 = +50 %). */
+export interface ModuleEffect {
+  speed: number
+  productivity: number
+  energy: number
+}
+
+export interface PlanSettings {
+  assemblerTier: AssemblerTier
+  beltTier: BeltTier
+  moduleType: ModuleType
+}
+
+export interface PlanStep {
+  itemId: string
+  recipeId: string
+  ratePerMinute: number
+  machineId: string
+  /** Exact value such as 2.4; the UI rounds it up to whole machines. */
+  machineCount: number
+  powerKw: number
+  beltCount: number
+}
+
+export interface ItemRate {
+  itemId: string
+  ratePerMinute: number
+}
+
+export type PlanWarningCode = 'cycle' | 'unknown-item'
+
+export interface PlanWarning {
+  code: PlanWarningCode
+  itemId: string
+}
+
+export interface PlanResult {
+  /** One step per crafted item; shared intermediates are merged. */
+  steps: PlanStep[]
+  rawInputs: ItemRate[]
+  totalPowerKw: number
+  totalMachines: number
+  /** Belts needed to carry the raw inputs into the factory. */
+  totalBelts: number
+  /** Machines and belts to build, as items. */
+  buildItems: ItemAmount[]
+  /** The same build list broken down to raw resources. */
+  buildCost: ItemAmount[]
+  warnings: PlanWarning[]
+}
+
+export interface SavedPlan {
+  id: string
+  name: string
+  targetItemId: string
+  ratePerMinute: number
+  settings: PlanSettings
+  /** ISO date string. */
+  createdAt: string
+}
+
+export type PlanDiffKey = 'machines' | 'power' | 'belts' | 'rawTotal' | 'buildCost'
+
+export interface PlanDiffRow {
+  key: PlanDiffKey
+  /** Set for per-resource rows. */
+  itemId?: string
+  a: number
+  b: number
+  delta: number
+}
+
+/** Data the calculator needs; passed in so the function stays pure. */
+export interface CalculatorData {
+  items: Item[]
+  recipes: Recipe[]
+}
