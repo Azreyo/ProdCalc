@@ -72,7 +72,7 @@ function share(machines: number): string {
 
     <template #[`item.machineCount`]="{ item }">
       <div class="production-table__machines">
-        <MachineBadge :name="item.machineName" :count="item.machines" />
+        <MachineBadge :name="item.machineName" :count="item.machines" :item-id="item.machineId" />
         <span class="text-muted numeric production-table__exact">{{ num(item.machineCount, 2) }}</span>
         <span class="production-table__bar" aria-hidden="true">
           <span :style="{ width: share(item.machines) }" />

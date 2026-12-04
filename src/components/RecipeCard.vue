@@ -4,7 +4,9 @@ import { useI18n } from 'vue-i18n'
 import ItemIcon from '@/components/ItemIcon.vue'
 import MachineBadge from '@/components/MachineBadge.vue'
 import { useFormat } from '@/composables/useFormat'
+import { machineFor } from '@/data/machines'
 import { useRecipesStore } from '@/stores/recipes'
+import { useSettingsStore } from '@/stores/settings'
 import { TIME_ICON_URL } from '@/utils/icons'
 import type { Recipe } from '@/types'
 
@@ -27,8 +29,11 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { num } = useFormat()
 const recipesStore = useRecipesStore()
+const settingsStore = useSettingsStore()
 
 const title = computed(() => recipesStore.recipeName(props.recipe))
+// The icon shows the machine a new plan would use with the current defaults.
+const machineId = computed(() => machineFor(props.recipe.machineType, settingsStore.assemblerTier).id)
 const mainProductId = computed(() => props.recipe.products[0]?.id)
 
 function onCalculate(): void {
@@ -43,7 +48,7 @@ function onCalculate(): void {
     <div class="recipe-card__head">
       <h3 class="recipe-card__title">{{ title }}</h3>
       <div class="recipe-card__meta">
-        <MachineBadge :name="t(`machineType.${recipe.machineType}`)" />
+        <MachineBadge :name="t(`machineType.${recipe.machineType}`)" :item-id="machineId" />
         <span class="text-muted">
           <span class="sr-only">{{ t('recipe.craftTime') }}: </span>
           <img :src="TIME_ICON_URL" alt="" width="20" height="20" class="recipe-card__clock" />
