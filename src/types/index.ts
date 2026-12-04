@@ -4,6 +4,11 @@
 export type MachineType = 'assembler' | 'furnace' | 'chemical-plant' | 'oil-refinery'
 export type ItemCategory = 'raw' | 'fluid' | 'intermediate' | 'science' | 'logistics' | 'production'
 export type AssemblerTier = 1 | 2 | 3
+export type FurnaceTier = 'stone' | 'steel' | 'electric'
+/** Burner machines use fuel (coal) instead of electricity. */
+export type EnergySource = 'electric' | 'burner'
+/** Optional columns of the production table the user can hide. */
+export type TableColumn = 'power' | 'belts' | 'pollution'
 export type BeltTier = 'yellow' | 'red' | 'blue'
 export type ModuleType = 'none' | 'speed' | 'productivity'
 export type ThemeName = 'light' | 'dark'
@@ -42,8 +47,12 @@ export interface Machine {
   name: string
   type: MachineType
   craftingSpeed: number
+  /** Energy use in kW: electricity, or fuel for burner machines. */
   powerKw: number
+  energySource: EnergySource
   moduleSlots: number
+  /** Pollution per minute of one working machine. */
+  pollutionPerMinute: number
 }
 
 export interface Belt {
@@ -58,12 +67,16 @@ export interface ModuleEffect {
   speed: number
   productivity: number
   energy: number
+  pollution: number
 }
 
 export interface PlanSettings {
   assemblerTier: AssemblerTier
+  furnaceTier: FurnaceTier
   beltTier: BeltTier
   moduleType: ModuleType
+  /** Items the line gets ready-made instead of crafting them. */
+  importedItems: string[]
 }
 
 export interface PlanStep {
@@ -73,7 +86,11 @@ export interface PlanStep {
   machineId: string
   /** Exact value such as 2.4; the UI rounds it up to whole machines. */
   machineCount: number
+  /** Electricity only; burner machines have 0 here. */
   powerKw: number
+  /** Fuel energy burned by burner machines, in kW. */
+  fuelKw: number
+  pollutionPerMinute: number
   beltCount: number
 }
 
@@ -94,6 +111,9 @@ export interface PlanResult {
   steps: PlanStep[]
   rawInputs: ItemRate[]
   totalPowerKw: number
+  totalPollution: number
+  /** Coal per minute burned as fuel; already included in rawInputs. */
+  fuelCoalPerMinute: number
   totalMachines: number
   /** Belts needed to carry the raw inputs into the factory. */
   totalBelts: number
@@ -114,7 +134,7 @@ export interface SavedPlan {
   createdAt: string
 }
 
-export type PlanDiffKey = 'machines' | 'power' | 'belts' | 'buildCost' | 'rawTotal'
+export type PlanDiffKey = 'machines' | 'power' | 'pollution' | 'belts' | 'buildCost' | 'rawTotal'
 
 export interface PlanDiffRow {
   key: PlanDiffKey
