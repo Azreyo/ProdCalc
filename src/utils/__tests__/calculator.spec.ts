@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import items from '@/data/items.json'
-import recipes from '@/data/recipes.json'
+import items from '@/data/base/items.json'
+import recipes from '@/data/base/recipes.json'
+import spaceAgeItems from '@/data/space-age/items.json'
+import spaceAgeRecipes from '@/data/space-age/recipes.json'
 import { calculatePlan } from '@/utils/calculator'
 import type { CalculatorData, Item, PlanResult, PlanSettings, Recipe } from '@/types'
 
 const data: CalculatorData = { items: items as Item[], recipes: recipes as Recipe[] }
+const spaceAge: CalculatorData = { items: spaceAgeItems as Item[], recipes: spaceAgeRecipes as Recipe[] }
 const base: PlanSettings = {
   assemblerTier: 1,
   furnaceTier: 'electric',
@@ -58,8 +61,9 @@ describe('calculatePlan', () => {
   it('needs fewer machines with a faster assembler', () => {
     const slow = calculatePlan('electronic-circuit', 60, base, data)
     const fast = calculatePlan('electronic-circuit', 60, { ...base, assemblerTier: 3 }, data)
-    expect(step(slow, 'electronic-circuit').machineCount).toBeCloseTo(12)
-    expect(step(fast, 'electronic-circuit').machineCount).toBeCloseTo(4.8)
+    // A circuit takes 0.5 s: assembler 1 (speed 0.5) makes 60 per minute.
+    expect(step(slow, 'electronic-circuit').machineCount).toBeCloseTo(1)
+    expect(step(fast, 'electronic-circuit').machineCount).toBeCloseTo(0.4)
   })
 
   it('reduces raw input with productivity modules', () => {
@@ -68,6 +72,36 @@ describe('calculatePlan', () => {
     const productive = calculatePlan('electronic-circuit', 60, { ...settings, moduleType: 'productivity' }, data)
     expect(raw(productive, 'iron-ore')).toBeLessThan(raw(plain, 'iron-ore'))
     expect(productive.totalPowerKw).toBeGreaterThan(plain.totalPowerKw)
+  })
+
+  it('ignores productivity modules where the game does not allow them', () => {
+    const settings: PlanSettings = { ...base, assemblerTier: 3 }
+    const plain = calculatePlan('inserter', 60, settings, data)
+    const productive = calculatePlan('inserter', 60, { ...settings, moduleType: 'productivity' }, data)
+    // Inserters are not an intermediate product, so their machines stay as they were...
+    expect(step(productive, 'inserter').machineCount).toBeCloseTo(step(plain, 'inserter').machineCount)
+    expect(step(productive, 'iron-gear-wheel').ratePerMinute).toBeCloseTo(60)
+    // ...while the gears that go into them do get the bonus.
+    expect(raw(productive, 'iron-ore')).toBeLessThan(raw(plain, 'iron-ore'))
+  })
+
+  it('uses Space Age recipes and machines in Space Age data', () => {
+    // Tungsten plates exist only in Space Age.
+    expect(calculatePlan('tungsten-plate', 60, base, data).warnings[0]?.code).toBe('unknown-item')
+    const result = calculatePlan('tungsten-plate', 60, base, spaceAge)
+    const plate = step(result, 'tungsten-plate')
+    expect(plate.machineId).toBe('foundry')
+    // The foundry has 50 % productivity built in: 60 plates need 40 crafts.
+    // One foundry (speed 4) does 60 / 10 * 4 = 24 crafts per minute.
+    expect(plate.machineCount).toBeCloseTo(40 / 24)
+    expect(raw(result, 'tungsten-ore')).toBeCloseTo(160)
+  })
+
+  it('moves recipes with fluids from assembler 1 to assembler 2', () => {
+    // Assembling machine 1 has no pipe connections.
+    const result = calculatePlan('electric-engine-unit', 60, base, data)
+    expect(step(result, 'electric-engine-unit').machineId).toBe('assembling-machine-2')
+    expect(step(result, 'engine-unit').machineId).toBe('assembling-machine-1')
   })
 
   it('counts belts for solid items only', () => {
@@ -108,8 +142,8 @@ describe('calculatePlan', () => {
         { id: 'b', name: 'B', category: 'intermediate', isRaw: false, isFluid: false },
       ],
       recipes: [
-        { id: 'a', name: 'A', category: 'intermediate', time: 1, ingredients: [{ id: 'b', amount: 1 }], products: [{ id: 'a', amount: 1 }], machineType: 'assembler' },
-        { id: 'b', name: 'B', category: 'intermediate', time: 1, ingredients: [{ id: 'a', amount: 1 }], products: [{ id: 'b', amount: 1 }], machineType: 'assembler' },
+        { id: 'a', name: 'A', category: 'intermediate', time: 1, ingredients: [{ id: 'b', amount: 1 }], products: [{ id: 'a', amount: 1 }], machineType: 'assembler', allowProductivity: false },
+        { id: 'b', name: 'B', category: 'intermediate', time: 1, ingredients: [{ id: 'a', amount: 1 }], products: [{ id: 'b', amount: 1 }], machineType: 'assembler', allowProductivity: false },
       ],
     }
     const result = calculatePlan('a', 10, base, cyclic)

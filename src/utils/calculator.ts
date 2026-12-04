@@ -4,6 +4,7 @@ import type {
   ItemAmount,
   ItemRate,
   Machine,
+  ModuleEffect,
   PlanResult,
   PlanSettings,
   PlanStep,
@@ -56,9 +57,36 @@ function addWarning(warnings: PlanWarning[], warning: PlanWarning): void {
   }
 }
 
-/** Productivity multiplier of a machine: 1.4 means 40 % extra output for free. */
-function productivityOf(machine: Machine, settings: PlanSettings): number {
-  return 1 + machine.moduleSlots * MODULES[settings.moduleType].productivity
+/**
+ * The machine that crafts a recipe. Assembling machine 1 has no pipe
+ * connections, so recipes with a fluid need at least assembling machine 2.
+ */
+function machineOf(recipe: Recipe, settings: PlanSettings, lookup: Lookup): Machine {
+  const usesFluid = [...recipe.ingredients, ...recipe.products].some((part) => lookup.fluidIds.has(part.id))
+  if (recipe.machineType === 'assembler' && settings.assemblerTier === 1 && usesFluid) {
+    return machineFor('assembler', { ...settings, assemblerTier: 2 })
+  }
+  return machineFor(recipe.machineType, settings)
+}
+
+/**
+ * The module the machines of a recipe hold. The game accepts productivity
+ * modules only in recipes of intermediate products; elsewhere the slots stay
+ * empty.
+ */
+function moduleFor(recipe: Recipe, settings: PlanSettings): ModuleEffect {
+  if (settings.moduleType === 'productivity' && !recipe.allowProductivity) {
+    return MODULES.none
+  }
+  return MODULES[settings.moduleType]
+}
+
+/**
+ * Productivity multiplier: 1.4 means 40 % extra output for free. Some
+ * machines (foundry, electromagnetic plant) have a bonus built in.
+ */
+function productivityOf(machine: Machine, module: ModuleEffect): number {
+  return 1 + machine.baseProductivity + machine.moduleSlots * module.productivity
 }
 
 /** How many times per minute the recipe has to run to make `rate` items. */
@@ -103,8 +131,8 @@ function expand(
 
   add(out.demand, itemId, rate)
 
-  const machine = machineFor(recipe.machineType, settings)
-  const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, settings))
+  const machine = machineOf(recipe, settings, lookup)
+  const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, moduleFor(recipe, settings)))
 
   path.add(itemId)
   for (const ingredient of recipe.ingredients) {
@@ -118,21 +146,20 @@ function toStep(itemId: string, rate: number, settings: PlanSettings, lookup: Lo
   if (!recipe) {
     return null
   }
-  const machine = machineFor(recipe.machineType, settings)
-  const module = MODULES[settings.moduleType]
+  const machine = machineOf(recipe, settings, lookup)
+  const module = moduleFor(recipe, settings)
 
   // Modules can slow a machine down, but never below 20 % of its speed.
   const speed = machine.craftingSpeed * Math.max(0.2, 1 + machine.moduleSlots * module.speed)
   const energy = Math.max(0.2, 1 + machine.moduleSlots * module.energy)
 
   // machines = needed crafts per minute / crafts one machine does per minute
-  const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, settings))
+  const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, module))
   const craftsPerMachine = (60 / recipe.time) * speed
   const machineCount = crafts / craftsPerMachine
 
   // You cannot build a fraction of a machine, so energy uses whole machines.
   const energyKw = wholeMachines(machineCount) * machine.powerKw * energy
-  const isBurner = machine.energySource === 'burner'
   // Pollution follows energy use; productivity modules add some on top.
   const pollution = machine.pollutionPerMinute * energy * (1 + machine.moduleSlots * module.pollution)
 
@@ -142,8 +169,8 @@ function toStep(itemId: string, rate: number, settings: PlanSettings, lookup: Lo
     ratePerMinute: rate,
     machineId: machine.id,
     machineCount,
-    powerKw: isBurner ? 0 : energyKw,
-    fuelKw: isBurner ? energyKw : 0,
+    powerKw: machine.energySource === 'electric' ? energyKw : 0,
+    fuelKw: machine.energySource === 'burner' ? energyKw : 0,
     pollutionPerMinute: wholeMachines(machineCount) * pollution,
     beltCount: lookup.fluidIds.has(itemId) ? 0 : rate / BELTS[settings.beltTier].itemsPerMinute,
   }
