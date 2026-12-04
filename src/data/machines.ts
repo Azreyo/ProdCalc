@@ -27,6 +27,13 @@ export const MODULES: Record<ModuleType, ModuleEffect> = {
   productivity: { speed: -0.15, productivity: 0.1, energy: 0.8 },
 }
 
+/** Item whose icon stands for each module choice (tier 3 modules). */
+export const MODULE_ICON_IDS: Record<ModuleType, string | null> = {
+  none: null,
+  speed: 'speed-module-3',
+  productivity: 'productivity-module-3',
+}
+
 /** Belt tiles assumed per belt lane when estimating the build cost. */
 export const BELT_TILES_PER_LANE = 20
 
