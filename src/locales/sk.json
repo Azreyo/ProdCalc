@@ -611,5 +611,18 @@
     "hint": "Space Age má vlastné recepty, stroje a položky. Uložený plán si pamätá, pre ktorú hru vznikol",
     "base": "Klasická",
     "space-age": "Space Age"
+  },
+  "tree": {
+    "viewLabel": "Zobrazenie výrobných krokov",
+    "table": "Tabuľka",
+    "tree": "Strom",
+    "expandAll": "Rozbaliť všetko",
+    "collapseAll": "Zbaliť všetko",
+    "expand": "Rozbaliť položku {item}",
+    "collapse": "Zbaliť položku {item}",
+    "raw": "surovina",
+    "imported": "dovoz",
+    "cycle": "cyklus",
+    "craft": "výroba"
   }
 }

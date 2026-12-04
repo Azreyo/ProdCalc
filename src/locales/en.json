@@ -611,5 +611,18 @@
     "hint": "Space Age has its own recipes, machines and items. A saved plan remembers which game it was made for",
     "base": "Classic",
     "space-age": "Space Age"
+  },
+  "tree": {
+    "viewLabel": "View of the production steps",
+    "table": "Table",
+    "tree": "Tree",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "expand": "Expand {item}",
+    "collapse": "Collapse {item}",
+    "raw": "raw resource",
+    "imported": "imported",
+    "cycle": "cycle",
+    "craft": "crafted"
   }
 }
