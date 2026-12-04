@@ -1,1 +1,69 @@
-/* Global styles are added step by step together with the design tokens. */
+/* Design tokens and the few global rules Vuetify's theme cannot express. */
+:root {
+  --font-text: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --content-max: 1440px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.v-application {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Sentence case everywhere: no shouting buttons. */
+.v-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+/* Figures line up in columns. */
+.numeric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.text-muted {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+/* One visible focus ring for keyboard users (WCAG 2.4.7). */
+:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
