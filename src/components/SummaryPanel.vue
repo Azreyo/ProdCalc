@@ -119,9 +119,10 @@ const rawRows = computed(() =>
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin: 0;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: var(--frame-border);
   border-radius: var(--radius-card);
-  background: rgb(var(--v-theme-surface));
+  box-shadow: var(--inset-shadow);
+  background: var(--inset-bg);
 }
 
 .summary__figure {

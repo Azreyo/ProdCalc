@@ -93,8 +93,10 @@ function share(machines: number): string {
 
 <style scoped>
 .production-table {
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: var(--frame-border);
   border-radius: var(--radius-card);
+  box-shadow: var(--inset-shadow);
+  background: var(--inset-bg);
   overflow: hidden;
 }
 

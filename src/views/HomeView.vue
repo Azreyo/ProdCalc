@@ -151,14 +151,17 @@ function openPlan(id: string): void {
   width: 100%;
   min-height: 48px;
   padding: 8px 12px;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: var(--frame-border);
   border-radius: var(--radius-control);
   background: rgb(var(--v-theme-surface));
+  box-shadow: var(--panel-shadow);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 120ms var(--ease);
+  transition:
+    border-color 120ms var(--ease),
+    background-color 120ms var(--ease);
 }
 
 .home__preset-rate {
@@ -168,6 +171,7 @@ function openPlan(id: string): void {
 
 .home__preset:hover {
   border-color: rgb(var(--v-theme-primary));
+  background: var(--hover-bg);
 }
 
 .home__recent-head {

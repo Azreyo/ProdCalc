@@ -126,9 +126,10 @@ const TREND_ICONS = { less: 'mdi-arrow-down', more: 'mdi-arrow-up', same: 'mdi-e
 
 .comparison__scroll {
   overflow-x: auto;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: var(--frame-border);
   border-radius: var(--radius-card);
-  background: rgb(var(--v-theme-surface));
+  box-shadow: var(--inset-shadow);
+  background: var(--inset-bg);
 }
 
 .comparison__table {
