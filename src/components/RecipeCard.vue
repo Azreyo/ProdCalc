@@ -5,6 +5,7 @@ import ItemIcon from '@/components/ItemIcon.vue'
 import MachineBadge from '@/components/MachineBadge.vue'
 import { useFormat } from '@/composables/useFormat'
 import { useRecipesStore } from '@/stores/recipes'
+import { TIME_ICON_URL } from '@/utils/icons'
 import type { Recipe } from '@/types'
 
 // One recipe: what goes in, what comes out, how long it takes and in which
@@ -45,7 +46,7 @@ function onCalculate(): void {
         <MachineBadge :name="t(`machineType.${recipe.machineType}`)" />
         <span class="text-muted">
           <span class="sr-only">{{ t('recipe.craftTime') }}: </span>
-          <v-icon icon="mdi-timer-outline" size="16" aria-hidden="true" />
+          <img :src="TIME_ICON_URL" alt="" width="20" height="20" class="recipe-card__clock" />
           <span class="numeric">{{ t('recipe.time', { value: num(recipe.time) }) }}</span>
         </span>
       </div>
@@ -101,6 +102,11 @@ function onCalculate(): void {
   align-items: center;
   gap: 12px;
   font-size: 0.875rem;
+}
+
+.recipe-card__clock {
+  margin-right: 4px;
+  vertical-align: text-bottom;
 }
 
 .recipe-card__body {
