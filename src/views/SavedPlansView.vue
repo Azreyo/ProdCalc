@@ -108,6 +108,7 @@ function onDelete(): void {
         </v-btn>
       </div>
 
+      <h2 class="sr-only">{{ t('pages.plans.listTitle') }}</h2>
       <div v-if="filteredPlans.length > 0" class="card-grid">
         <PlanCard
           v-for="plan in filteredPlans"

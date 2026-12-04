@@ -232,7 +232,8 @@
       "emptyTitle": "Nič sa nenašlo",
       "emptyText": "Skús iný názov alebo kategóriu",
       "clear": "Zrušiť filter",
-      "rawNote": "Surovina, nemá recept"
+      "rawNote": "Surovina, nemá recept",
+      "listTitle": "Zoznam položiek"
     },
     "item": {
       "title": "Detail položky",
@@ -261,7 +262,8 @@
       "deleteText": "Plán {name} sa natrvalo zmaže",
       "renameTitle": "Premenovať plán",
       "deleted": "Plán zmazaný",
-      "renamed": "Plán premenovaný"
+      "renamed": "Plán premenovaný",
+      "listTitle": "Zoznam plánov"
     },
     "settings": {
       "title": "Nastavenia",

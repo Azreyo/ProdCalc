@@ -232,7 +232,8 @@
       "emptyTitle": "Nothing found",
       "emptyText": "Try another name or category",
       "clear": "Clear filter",
-      "rawNote": "Raw resource, no recipe"
+      "rawNote": "Raw resource, no recipe",
+      "listTitle": "List of items"
     },
     "item": {
       "title": "Item detail",
@@ -261,7 +262,8 @@
       "deleteText": "Plan {name} will be deleted permanently",
       "renameTitle": "Rename plan",
       "deleted": "Plan deleted",
-      "renamed": "Plan renamed"
+      "renamed": "Plan renamed",
+      "listTitle": "List of plans"
     },
     "settings": {
       "title": "Settings",

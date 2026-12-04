@@ -53,6 +53,7 @@ function onCalculate(itemId: string): void {
       <v-select v-model="category" :items="categoryOptions" :label="t('pages.catalog.category')" class="catalog__category" />
     </div>
 
+    <h2 class="sr-only">{{ t('pages.catalog.listTitle') }}</h2>
     <p class="catalog__count text-muted" role="status">{{ t('pages.catalog.count', { count: entries.length }) }}</p>
 
     <div v-if="entries.length > 0" class="card-grid">
