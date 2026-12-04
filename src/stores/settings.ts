@@ -11,7 +11,7 @@ export const useSettingsStore = defineStore(
     const assemblerTier = ref<AssemblerTier>(2)
     const beltTier = ref<BeltTier>('yellow')
     const moduleType = ref<ModuleType>('none')
-    const theme = ref<ThemeName>('light')
+    const theme = ref<ThemeName>('dark')
     const locale = ref<LocaleCode>(DEFAULT_LOCALE)
 
     /** Defaults for a new plan, as one object. Writable so forms can v-model it. */
@@ -32,7 +32,7 @@ export const useSettingsStore = defineStore(
       assemblerTier.value = 2
       beltTier.value = 'yellow'
       moduleType.value = 'none'
-      theme.value = 'light'
+      theme.value = 'dark'
       locale.value = DEFAULT_LOCALE
     }
 

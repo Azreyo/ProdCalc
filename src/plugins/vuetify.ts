@@ -10,8 +10,8 @@ import { i18n } from './i18n'
 // expects the general type, hence the cast below.
 type AdapterOptions = Parameters<typeof createVueI18nAdapter>[0]
 
-// Light theme: a drawing sheet. Neutral paper, dark ink and one blueprint-blue
-// accent. Every text colour keeps at least a 4.5:1 contrast (WCAG AA).
+// Light theme: an alternative for bright rooms. Neutral paper, dark ink and one
+// blue accent. Every text colour keeps at least a 4.5:1 contrast (WCAG AA).
 const light: ThemeDefinition = {
   dark: false,
   colors: {
@@ -36,27 +36,27 @@ const light: ThemeDefinition = {
   },
 }
 
-// Dark theme: the same sheet at night. Depth comes from surface steps,
-// not from shadows.
+// Dark theme: the look of the game's own interface. Dark grey panels, white
+// text, cream headings and an orange accent.
 const dark: ThemeDefinition = {
   dark: true,
   colors: {
-    background: '#15181C',
-    surface: '#1D2126',
-    'surface-light': '#262B31',
-    'surface-variant': '#E6E9EC',
-    'on-surface-variant': '#1D2126',
-    primary: '#8DB8F0',
-    secondary: '#A9B3BD',
-    error: '#F2A199',
-    warning: '#E8B168',
-    success: '#86CFA0',
-    info: '#8DB8F0',
-    'on-background': '#E6E9EC',
-    'on-surface': '#E6E9EC',
+    background: '#1E1D1E',
+    surface: '#313031',
+    'surface-light': '#404040',
+    'surface-variant': '#E6E6E6',
+    'on-surface-variant': '#242324',
+    primary: '#F9A94B',
+    secondary: '#B8B8B8',
+    error: '#FF8A7A',
+    warning: '#FFD479',
+    success: '#7BD880',
+    info: '#F9A94B',
+    'on-background': '#F2F2F2',
+    'on-surface': '#F2F2F2',
   },
   variables: {
-    'border-color': '#E6E9EC',
+    'border-color': '#F2F2F2',
     'border-opacity': 0.14,
     'medium-emphasis-opacity': 0.74,
   },
@@ -64,7 +64,7 @@ const dark: ThemeDefinition = {
 
 export const vuetify = createVuetify({
   theme: {
-    defaultTheme: 'light',
+    defaultTheme: 'dark',
     themes: { light, dark },
   },
   icons: {
@@ -77,11 +77,11 @@ export const vuetify = createVuetify({
   locale: {
     adapter: createVueI18nAdapter({ i18n: i18n as unknown as AdapterOptions['i18n'], useI18n }),
   },
-  // Shared look for all components: flat surfaces with a hairline border.
+  // Shared behaviour for all components; the look itself comes from main.css.
   defaults: {
     global: { ripple: false },
-    VCard: { flat: true, border: true, rounded: 'lg' },
-    VBtn: { variant: 'flat', rounded: 'lg' },
+    VCard: { flat: true },
+    VBtn: { variant: 'flat' },
     VTextField: { variant: 'outlined', density: 'comfortable', hideDetails: 'auto', color: 'primary' },
     VSelect: { variant: 'outlined', density: 'comfortable', hideDetails: 'auto', color: 'primary' },
     VAutocomplete: { variant: 'outlined', density: 'comfortable', hideDetails: 'auto', color: 'primary' },
