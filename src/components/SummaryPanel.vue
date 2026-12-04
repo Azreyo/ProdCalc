@@ -13,9 +13,17 @@ import type { BeltTier, PlanResult } from '@/types'
 interface Props {
   result: PlanResult
   beltTier: BeltTier
+  /** Imported items get a button that switches them back to "craft here". */
+  importedItems?: string[]
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  importedItems: () => [],
+})
+
+const emit = defineEmits<{
+  produce: [itemId: string]
+}>()
 
 const { t } = useI18n()
 const { num, power } = useFormat()
@@ -27,6 +35,7 @@ const rawRows = computed(() =>
     return {
       ...input,
       isFluid,
+      isImported: props.importedItems.includes(input.itemId),
       belts: isFluid ? 0 : input.ratePerMinute / BELTS[props.beltTier].itemsPerMinute,
     }
   }),
@@ -56,6 +65,13 @@ const rawRows = computed(() =>
         <dd class="numeric">{{ power(result.totalPowerKw) }}</dd>
       </div>
       <div class="summary__figure">
+        <dt class="text-muted">{{ t('summary.pollution') }}</dt>
+        <dd class="numeric">
+          {{ num(result.totalPollution) }}
+          <span class="summary__unit">{{ t('summary.perMinute') }}</span>
+        </dd>
+      </div>
+      <div class="summary__figure">
         <dt class="text-muted">{{ t('summary.belts') }}</dt>
         <dd class="numeric">
           {{ num(result.totalBelts, 2) }}
@@ -71,7 +87,12 @@ const rawRows = computed(() =>
         <h3 class="summary__heading">{{ t('summary.rawInputs') }}</h3>
         <ul class="summary__list">
           <li v-for="row in rawRows" :key="row.itemId">
-            <ItemIcon :item-id="row.itemId" link />
+            <span class="summary__item">
+              <ItemIcon :item-id="row.itemId" link />
+              <v-btn v-if="row.isImported" size="small" variant="tonal" @click="emit('produce', row.itemId)">
+                {{ t('summary.produce') }}
+              </v-btn>
+            </span>
             <span class="summary__value">
               <span class="numeric">{{ num(row.ratePerMinute) }}</span>
               <span class="text-muted summary__note">
@@ -80,6 +101,9 @@ const rawRows = computed(() =>
             </span>
           </li>
         </ul>
+        <p v-if="result.fuelCoalPerMinute > 0" class="summary__note text-muted">
+          {{ t('summary.fuelNote', { value: num(result.fuelCoalPerMinute) }) }}
+        </p>
       </div>
 
       <div>
@@ -117,7 +141,7 @@ const rawRows = computed(() =>
 
 .summary__figures {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   border: var(--frame-border);
@@ -192,6 +216,14 @@ const rawRows = computed(() =>
   gap: 16px;
 }
 
+.summary__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .summary__value {
   display: flex;
   flex-direction: column;
@@ -205,6 +237,20 @@ const rawRows = computed(() =>
 
 p.summary__note {
   margin: 12px 0 0;
+}
+
+@media (max-width: 1100px) {
+  .summary__figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary__figure:nth-child(3) {
+    border-left: 0;
+  }
+
+  .summary__figure:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  }
 }
 
 @media (max-width: 720px) {
