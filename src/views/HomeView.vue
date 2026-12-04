@@ -75,7 +75,7 @@ function openPlan(id: string): void {
           <li v-for="preset in PRESETS" :key="preset.itemId">
             <button type="button" class="home__preset" @click="calculate(preset.itemId, preset.rate)">
               <ItemIcon :item-id="preset.itemId" />
-              <span class="numeric text-muted">{{ t('common.perMinute', { value: num(preset.rate) }) }}</span>
+              <span class="numeric text-muted home__preset-rate">{{ t('common.perMinute', { value: num(preset.rate) }) }}</span>
             </button>
           </li>
         </ul>
@@ -159,6 +159,11 @@ function openPlan(id: string): void {
   text-align: left;
   cursor: pointer;
   transition: border-color 120ms var(--ease);
+}
+
+.home__preset-rate {
+  flex: none;
+  white-space: nowrap;
 }
 
 .home__preset:hover {

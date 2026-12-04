@@ -100,8 +100,8 @@ function onDelete(): void {
       <div class="plans__toolbar">
         <SearchBar v-model="query" :label="t('pages.plans.search')" class="plans__search" />
         <p class="plans__selection text-muted" role="status">
-          {{ t('pages.plans.compareSelected', { count: selectedPlans.length }) }}
-          <template v-if="selectedPlans.length === 1"> · {{ t('pages.plans.compareHint') }}</template>
+          <span>{{ t('pages.plans.compareSelected', { count: selectedPlans.length }) }}</span>
+          <span v-if="selectedPlans.length === 1">{{ t('pages.plans.compareHint') }}</span>
         </p>
         <v-btn v-if="selectedPlans.length > 0" variant="text" color="primary" @click="selectedIds = []">
           {{ t('pages.plans.clearSelection') }}
@@ -176,6 +176,8 @@ function onDelete(): void {
 }
 
 .plans__selection {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   font-size: 0.875rem;
 }
