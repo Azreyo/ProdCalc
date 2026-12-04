@@ -113,9 +113,15 @@ počet strojov            = (požadované množstvo za minútu ÷ výstup recept
 
 ### Zjednodušenia
 
-- Každá položka má jeden recept. Vedľajšie produkty rafinácie ropy sa nepočítajú.
+- Kalkulátor používa pre každú položku jeden hlavný recept; ostatné recepty ukazuje detail položky.
+  Vedľajšie produkty (rafinácia ropy, spracovanie uránu, recyklácia šrotu) sa nepočítajú.
 - Pece na palivo spaľujú uhlie (4 MJ na kus).
-- Moduly sú úrovne 3 a zapĺňajú všetky sloty stroja; produktivita sa uplatní na každý recept.
+- Moduly sú úrovne 3 a zapĺňajú všetky sloty stroja; produktivita sa uplatní len na recepty, kde ju hra povoľuje.
+- Recepty s tekutinou sa pri montážnom stroji 1 počítajú s montážnym strojom 2, lebo stroj 1 nemá prípojky
+  na potrubie.
+- Štart rakety so satelitom je v klasickej hre zapísaný ako recept: 100 dielov rakety + satelit = 1000
+  vesmírnych vedeckých balíčkov.
+- Biokomora a zajaté hniezdo sa živia živinami; kalkulátor im nepočíta elektrinu ani palivo.
 - Náklady na výstavbu rátajú celé stroje a 20 dielikov pásu na každý potrebný pás.
 
 ## Prístupnosť
@@ -140,8 +146,16 @@ Dve veci, vďaka ktorým to na Pages funguje:
 
 ## Zdroj dát a licencia
 
-Recepty a hodnoty strojov vychádzajú z [oficiálnej Factorio wiki](https://wiki.factorio.com/) (vanilla hra
-bez rozšírení). Ikony položiek v `public/icons/` a `public/ui/` sú herné ikony stiahnuté z tej istej wiki.
+Recepty, názvy položiek a hodnoty strojov pochádzajú z dát hry Factorio 2.1 (výpis `factorio --dump-data`).
+Aplikácia má dve sady dát, medzi ktorými sa prepína v navigácii alebo v nastaveniach:
+
+- **Klasická** – základná hra: 196 položiek, 190 receptov (`src/data/base/`)
+- **Space Age** – hra s rozšírením Space Age, ktoré recepty mení a pridáva: 294 položiek, 313 receptov
+  (`src/data/space-age/`)
+
+V dátach nie sú recepty na plnenie sudov a recyklácia (okrem recyklácie šrotu). Kvalita a kazenie sa
+nepočítajú. Ikony položiek v `public/icons/` sú herné ikony z inštalácie hry, ikona v `public/ui/` je
+z [oficiálnej Factorio wiki](https://wiki.factorio.com/).
 
 ProdCalc je neoficiálny, nekomerčný fanúšikovský projekt. Nie je spojený so spoločnosťou Wube Software ani
 ňou podporovaný. Factorio, jeho ikony a grafika sú ochranné známky a autorské diela spoločnosti Wube Software.
