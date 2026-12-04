@@ -1,11 +1,47 @@
-/* Design tokens and the few global rules Vuetify's theme cannot express. */
+/* Design tokens and the global rules Vuetify's theme cannot express.
+   Each theme sets the same variables, so components are written once and
+   look right in both. */
 :root {
-  --font-text: 'Barlow', system-ui, sans-serif;
-  --font-display: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
-  --radius-control: 8px;
-  --radius-card: 12px;
+  --font-text: 'Titillium Web', system-ui, sans-serif;
+  --font-display: 'Titillium Web', system-ui, sans-serif;
   --content-max: 1440px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light theme: flat surfaces with hairline borders. */
+.v-theme--light {
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --heading-color: inherit;
+  --frame-border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  --panel-shadow: none;
+  --inset-bg: rgb(var(--v-theme-surface));
+  --inset-shadow: none;
+  --slot-bg: rgb(var(--v-theme-surface-light));
+  --slot-shadow: none;
+  --hover-bg: rgb(var(--v-theme-surface));
+}
+
+/* Dark theme: the game's interface. Panels are raised with a bevel, tables
+   and slots are pressed in, corners are almost square. */
+.v-theme--dark {
+  --radius-control: 2px;
+  --radius-card: 2px;
+  --heading-color: #ffe6c0;
+  --frame-border: 0 solid transparent;
+  --panel-shadow:
+    inset 3px 0 2px -2px #201815, inset 0 3px 2px -2px #8f8c8b, inset -3px 0 2px -2px #201815,
+    inset 0 -3px 3px -3px #000, 0 0 3px 0 #201815;
+  --inset-bg: #242324;
+  --inset-shadow:
+    inset 0 0 3px 0 #000, 0 -2px 2px -1px #000, -2px 0 2px -2px #0f0d0c, 2px 0 2px -2px #0f0d0c,
+    0 3px 3px -3px #8f8c8b;
+  --slot-bg: #404040;
+  --slot-shadow: inset 0 0 3px 0 #000, inset 0 2px 3px -1px #000;
+  --button-shadow:
+    inset 0 10px 2px -8px #e3e3e3, inset 0 -9px 2px -8px #282828, inset 8px 0 4px -8px #000,
+    inset -8px 0 4px -8px #000, 0 0 4px 0 #000;
+  --hover-bg: #404040;
 }
 
 .v-application {
@@ -14,25 +50,19 @@
   line-height: 1.5;
 }
 
-/* Sentence case everywhere: no shouting buttons. */
-.v-btn {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 500;
-}
-
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   margin: 0;
+  color: var(--heading-color);
 }
 
 h1 {
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h2 {
@@ -47,26 +77,96 @@ h3 {
 .numeric {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .text-muted {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
+/* Panels */
+.v-card {
+  border: var(--frame-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--panel-shadow);
+}
+
+.v-navigation-drawer.v-theme--dark,
+.v-app-bar.v-theme--dark {
+  border: 0;
+  box-shadow: var(--panel-shadow);
+}
+
+.v-table.v-theme--dark {
+  background: var(--inset-bg);
+}
+
+/* Buttons. Sentence case everywhere: no shouting labels. */
+.v-btn {
+  border-radius: var(--radius-control);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* In the game a button is a grey bevelled key with black text; it turns
+   orange under the pointer. Confirming actions are green. */
+.v-btn.v-theme--dark:is(.v-btn--variant-flat, .v-btn--variant-tonal, .v-btn--variant-outlined) {
+  border: 0;
+  background-color: #8e8e8e !important;
+  color: #000 !important;
+  box-shadow: var(--button-shadow);
+  transition: background-color 120ms var(--ease);
+}
+
+.v-btn.v-theme--dark:is(.v-btn--variant-tonal, .v-btn--variant-outlined) .v-btn__underlay {
+  display: none;
+}
+
+.v-btn.v-theme--dark:is(.v-btn--variant-flat, .v-btn--variant-tonal, .v-btn--variant-outlined):hover {
+  background-color: #f9a94b !important;
+}
+
+.v-btn.v-theme--dark.v-btn--variant-flat.bg-primary {
+  background-color: #5eb663 !important;
+}
+
+.v-btn.v-theme--dark.v-btn--variant-flat.bg-primary:hover {
+  background-color: #92e897 !important;
+}
+
+.v-btn.v-theme--dark.v-btn--variant-flat.bg-error {
+  background-color: #fe5a5a !important;
+}
+
+.v-btn.v-theme--dark.v-btn--variant-flat.bg-error:hover {
+  background-color: #ff9191 !important;
+}
+
+/* The selected language button reads as pressed. */
+.v-btn.v-theme--dark.v-btn--active {
+  background-color: #f9a94b !important;
+}
+
+.v-btn.v-theme--dark.v-btn--disabled {
+  opacity: 0.5;
+}
+
+/* Fields are pressed into the panel. */
+.v-theme--dark .v-field--variant-outlined {
+  background: var(--inset-bg);
+  border-radius: var(--radius-control);
+}
+
+/* Outlined fields: a border that is visible enough to find the control (3:1). */
+.v-field--variant-outlined {
+  --v-field-border-opacity: 0.6;
+}
+
 /* One visible focus ring for keyboard users (WCAG 2.4.7). */
 :focus-visible {
   outline: 2px solid rgb(var(--v-theme-primary));
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 /* Text for screen readers only. */
@@ -112,7 +212,11 @@ h3 {
   gap: 16px;
 }
 
-/* Outlined fields: a border that is visible enough to find the control (3:1). */
-.v-field--variant-outlined {
-  --v-field-border-opacity: 0.6;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
