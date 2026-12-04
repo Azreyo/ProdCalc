@@ -111,3 +111,8 @@ h3 {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
+
+/* Outlined fields: a border that is visible enough to find the control (3:1). */
+.v-field--variant-outlined {
+  --v-field-border-opacity: 0.6;
+}
