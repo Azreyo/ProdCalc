@@ -74,6 +74,7 @@ const createdAt = computed(() =>
     </div>
 
     <ul class="plan-card__settings">
+      <li>{{ t(`gameMode.${plan.gameMode}`) }}</li>
       <li><MachineBadge :name="assemblerName" :item-id="assemblerId" /></li>
       <li><MachineBadge :name="recipesStore.itemName(furnaceId)" :item-id="furnaceId" /></li>
       <li>
