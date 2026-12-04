@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue'
 import PlanNameDialog from '@/components/PlanNameDialog.vue'
 import PlanSettingsForm from '@/components/PlanSettingsForm.vue'
 import ProductionTable from '@/components/ProductionTable.vue'
+import RecipeTree from '@/components/RecipeTree.vue'
 import SummaryPanel from '@/components/SummaryPanel.vue'
 import { MAX_RATE } from '@/composables/useCalculator'
 import { useFormat } from '@/composables/useFormat'
@@ -138,8 +139,23 @@ function onSave(name: string): void {
             @produce="planStore.toggleImport"
           />
           <div>
-            <h2 class="calculator__table-title">{{ t('table.title') }}</h2>
+            <div class="calculator__steps-head">
+              <h2 class="calculator__table-title">{{ t('table.title') }}</h2>
+              <v-btn-toggle
+                v-model="settingsStore.stepsView"
+                mandatory
+                density="compact"
+                variant="outlined"
+                divided
+                :aria-label="t('tree.viewLabel')"
+              >
+                <v-btn value="table" size="small" prepend-icon="mdi-table">{{ t('tree.table') }}</v-btn>
+                <v-btn value="tree" size="small" prepend-icon="mdi-file-tree-outline">{{ t('tree.tree') }}</v-btn>
+              </v-btn-toggle>
+            </div>
+            <RecipeTree v-if="settingsStore.stepsView === 'tree' && planStore.tree" :root="planStore.tree" />
             <ProductionTable
+              v-else
               :steps="planStore.result.steps"
               :visible-columns="settingsStore.visibleColumns"
               :locked-item-id="planStore.targetItemId"
@@ -240,8 +256,17 @@ function onSave(name: string): void {
   min-width: 0;
 }
 
-.calculator__table-title {
+.calculator__steps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
+}
+
+.calculator__table-title {
+  flex: 1;
+  margin-bottom: 0;
 }
 
 @media (max-width: 960px) {
