@@ -1,8 +1,9 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useCalculator } from '@/composables/useCalculator'
 import { useRecipesStore } from '@/stores/recipes'
 import { useSettingsStore } from '@/stores/settings'
+import { beltTiersFor } from '@/data/machines'
 import { calculatePlan } from '@/utils/calculator'
 import type { PlanResult, PlanSettings, SavedPlan } from '@/types'
 
@@ -21,6 +22,23 @@ export const usePlanStore = defineStore(
     const savedPlans = ref<SavedPlan[]>([])
 
     const { result, error } = useCalculator(targetItemId, ratePerMinute, settings)
+
+    // The two games have different items. After a switch, anything the new
+    // game does not know is dropped, so the editor never shows a broken plan.
+    watch(
+      () => settingsStore.gameMode,
+      (gameMode) => {
+        if (targetItemId.value && !recipesStore.itemById(targetItemId.value)) {
+          targetItemId.value = null
+        }
+        const known = settings.value.importedItems.filter((id) => recipesStore.itemById(id))
+        const beltTier = beltTiersFor(gameMode).includes(settings.value.beltTier) ? settings.value.beltTier : 'blue'
+        settings.value = { ...settings.value, importedItems: known, beltTier }
+        if (!beltTiersFor(gameMode).includes(settingsStore.beltTier)) {
+          settingsStore.beltTier = 'blue'
+        }
+      },
+    )
 
     /** Newest first, for the home page. */
     const recentPlans = computed(() =>
@@ -63,6 +81,7 @@ export const usePlanStore = defineStore(
         targetItemId: targetItemId.value,
         ratePerMinute: ratePerMinute.value,
         settings: { ...settings.value, importedItems: [...settings.value.importedItems] },
+        gameMode: settingsStore.gameMode,
         createdAt: new Date().toISOString(),
       }
       savedPlans.value.push(plan)
@@ -80,12 +99,13 @@ export const usePlanStore = defineStore(
       savedPlans.value = savedPlans.value.filter((p) => p.id !== id)
     }
 
-    /** Copies a saved plan into the editor. */
+    /** Copies a saved plan into the editor and switches to the plan's game. */
     function loadPlan(id: string): boolean {
       const plan = savedPlans.value.find((p) => p.id === id)
       if (!plan) {
         return false
       }
+      settingsStore.gameMode = plan.gameMode
       targetItemId.value = plan.targetItemId
       ratePerMinute.value = plan.ratePerMinute
       settings.value = { ...plan.settings, importedItems: [...plan.settings.importedItems] }
@@ -96,9 +116,9 @@ export const usePlanStore = defineStore(
       return savedPlans.value.find((p) => p.id === id)
     }
 
-    /** Result of a saved plan, calculated with the settings it was saved with. */
+    /** Result of a saved plan, calculated with the settings and the game it was saved with. */
     function resultFor(plan: SavedPlan): PlanResult {
-      return calculatePlan(plan.targetItemId, plan.ratePerMinute, plan.settings, recipesStore.data)
+      return calculatePlan(plan.targetItemId, plan.ratePerMinute, plan.settings, recipesStore.dataFor(plan.gameMode))
     }
 
     return {
@@ -130,6 +150,7 @@ export const usePlanStore = defineStore(
         store.settings = { ...defaults, ...store.settings }
         store.savedPlans = (store.savedPlans as SavedPlan[]).map((plan) => ({
           ...plan,
+          gameMode: plan.gameMode ?? 'base',
           settings: { ...defaults, ...plan.settings },
         }))
       },
