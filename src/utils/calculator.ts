@@ -1,4 +1,4 @@
-import { BELTS, BELT_TILES_PER_LANE, MODULES, machineFor } from '@/data/machines'
+import { BELTS, BELT_TILES_PER_LANE, FUEL_ITEM_ID, FUEL_VALUE_KJ, MODULES, machineFor } from '@/data/machines'
 import type {
   CalculatorData,
   ItemAmount,
@@ -80,7 +80,10 @@ function expand(
   out: Expansion,
   path: Set<string>,
 ): void {
-  if (lookup.rawIds.has(itemId)) {
+  // Imported items are supplied ready-made, so the tree stops at them just
+  // like at raw resources. The target itself (empty path) is always crafted.
+  const isImported = path.size > 0 && settings.importedItems.includes(itemId)
+  if (lookup.rawIds.has(itemId) || isImported) {
     add(out.raw, itemId, rate)
     return
   }
@@ -100,7 +103,7 @@ function expand(
 
   add(out.demand, itemId, rate)
 
-  const machine = machineFor(recipe.machineType, settings.assemblerTier)
+  const machine = machineFor(recipe.machineType, settings)
   const crafts = craftsPerMinute(recipe, itemId, rate, productivityOf(machine, settings))
 
   path.add(itemId)
@@ -115,7 +118,7 @@ function toStep(itemId: string, rate: number, settings: PlanSettings, lookup: Lo
   if (!recipe) {
     return null
   }
-  const machine = machineFor(recipe.machineType, settings.assemblerTier)
+  const machine = machineFor(recipe.machineType, settings)
   const module = MODULES[settings.moduleType]
 
   // Modules can slow a machine down, but never below 20 % of its speed.
@@ -127,14 +130,21 @@ function toStep(itemId: string, rate: number, settings: PlanSettings, lookup: Lo
   const craftsPerMachine = (60 / recipe.time) * speed
   const machineCount = crafts / craftsPerMachine
 
+  // You cannot build a fraction of a machine, so energy uses whole machines.
+  const energyKw = wholeMachines(machineCount) * machine.powerKw * energy
+  const isBurner = machine.energySource === 'burner'
+  // Pollution follows energy use; productivity modules add some on top.
+  const pollution = machine.pollutionPerMinute * energy * (1 + machine.moduleSlots * module.pollution)
+
   return {
     itemId,
     recipeId: recipe.id,
     ratePerMinute: rate,
     machineId: machine.id,
     machineCount,
-    // You cannot build a fraction of a machine, so power uses whole machines.
-    powerKw: wholeMachines(machineCount) * machine.powerKw * energy,
+    powerKw: isBurner ? 0 : energyKw,
+    fuelKw: isBurner ? energyKw : 0,
+    pollutionPerMinute: wholeMachines(machineCount) * pollution,
     beltCount: lookup.fluidIds.has(itemId) ? 0 : rate / BELTS[settings.beltTier].itemsPerMinute,
   }
 }
@@ -156,7 +166,13 @@ export function wholeMachines(count: number): number {
  */
 function rawCostOf(itemsToBuild: ItemAmount[], lookup: Lookup): ItemAmount[] {
   const out: Expansion = { demand: new Map(), raw: new Map(), warnings: [] }
-  const noModules: PlanSettings = { assemblerTier: 1, beltTier: 'yellow', moduleType: 'none' }
+  const noModules: PlanSettings = {
+    assemblerTier: 1,
+    furnaceTier: 'electric',
+    beltTier: 'yellow',
+    moduleType: 'none',
+    importedItems: [],
+  }
   for (const item of itemsToBuild) {
     expand(item.id, item.amount, noModules, lookup, out, new Set())
   }
@@ -170,6 +186,8 @@ export function emptyResult(): PlanResult {
     steps: [],
     rawInputs: [],
     totalPowerKw: 0,
+    totalPollution: 0,
+    fuelCoalPerMinute: 0,
     totalMachines: 0,
     totalBelts: 0,
     buildItems: [],
@@ -207,6 +225,13 @@ export function calculatePlan(
     }
   }
 
+  // Burner furnaces eat coal: kW * 60 s = kJ per minute, divided by the fuel value.
+  const fuelKw = steps.reduce((sum, step) => sum + step.fuelKw, 0)
+  const fuelCoalPerMinute = (fuelKw * 60) / FUEL_VALUE_KJ
+  if (fuelCoalPerMinute > 0) {
+    add(out.raw, FUEL_ITEM_ID, fuelCoalPerMinute)
+  }
+
   const rawInputs = toSortedRates(out.raw)
   const belt = BELTS[settings.beltTier]
   const totalBelts = rawInputs
@@ -228,6 +253,8 @@ export function calculatePlan(
     steps,
     rawInputs,
     totalPowerKw: steps.reduce((sum, step) => sum + step.powerKw, 0),
+    totalPollution: steps.reduce((sum, step) => sum + step.pollutionPerMinute, 0),
+    fuelCoalPerMinute,
     totalMachines: steps.reduce((sum, step) => sum + wholeMachines(step.machineCount), 0),
     totalBelts,
     buildItems,

@@ -16,6 +16,7 @@ export function comparePlans(a: PlanResult, b: PlanResult): PlanDiffRow[] {
   const rows: PlanDiffRow[] = [
     row('machines', a.totalMachines, b.totalMachines),
     row('power', a.totalPowerKw, b.totalPowerKw),
+    row('pollution', a.totalPollution, b.totalPollution),
     row('belts', a.totalBelts, b.totalBelts),
     row('buildCost', total(a.buildCost), total(b.buildCost)),
   ]
