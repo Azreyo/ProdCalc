@@ -1,7 +1,8 @@
 # Icons
 
-The images in this folder and in `../ui/` are icons from the game Factorio,
-taken from the official wiki at https://wiki.factorio.com/.
+The images in this folder and in `../ui/` are icons from the game Factorio
+and its Space Age expansion, taken from the game files and from the official
+wiki at https://wiki.factorio.com/.
 
 They are copyright © Wube Software and are **not** covered by this
 repository's licence. They are used here in an unofficial, non-commercial fan
