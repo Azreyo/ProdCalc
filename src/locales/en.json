@@ -33,5 +33,22 @@
     "label": "Theme",
     "light": "Light",
     "dark": "Dark"
-  }
+  },
+  "items": {
+    "iron-ore": "Iron ore",
+    "copper-ore": "Copper ore",
+    "coal": "Coal",
+    "stone": "Stone",
+    "water": "Water",
+    "crude-oil": "Crude oil",
+    "iron-plate": "Iron plate",
+    "copper-plate": "Copper plate",
+    "stone-brick": "Stone brick",
+    "steel-plate": "Steel plate",
+    "iron-gear-wheel": "Iron gear wheel",
+    "copper-cable": "Copper cable",
+    "iron-stick": "Iron stick",
+    "pipe": "Pipe"
+  },
+  "recipes": {}
 }

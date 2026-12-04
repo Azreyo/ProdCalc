@@ -1,0 +1,16 @@
+[
+  { "id": "iron-ore", "name": "Iron ore", "icon": "mdi-diamond-stone", "category": "raw", "isRaw": true, "isFluid": false },
+  { "id": "copper-ore", "name": "Copper ore", "icon": "mdi-diamond-stone", "category": "raw", "isRaw": true, "isFluid": false },
+  { "id": "coal", "name": "Coal", "icon": "mdi-fire", "category": "raw", "isRaw": true, "isFluid": false },
+  { "id": "stone", "name": "Stone", "icon": "mdi-terrain", "category": "raw", "isRaw": true, "isFluid": false },
+  { "id": "water", "name": "Water", "icon": "mdi-water", "category": "raw", "isRaw": true, "isFluid": true },
+  { "id": "crude-oil", "name": "Crude oil", "icon": "mdi-barrel", "category": "raw", "isRaw": true, "isFluid": true },
+  { "id": "iron-plate", "name": "Iron plate", "icon": "mdi-layers-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "copper-plate", "name": "Copper plate", "icon": "mdi-layers-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "stone-brick", "name": "Stone brick", "icon": "mdi-wall", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "steel-plate", "name": "Steel plate", "icon": "mdi-layers-triple-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "iron-gear-wheel", "name": "Iron gear wheel", "icon": "mdi-cog-outline", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "copper-cable", "name": "Copper cable", "icon": "mdi-cable-data", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "iron-stick", "name": "Iron stick", "icon": "mdi-slash-forward", "category": "intermediate", "isRaw": false, "isFluid": false },
+  { "id": "pipe", "name": "Pipe", "icon": "mdi-pipe", "category": "intermediate", "isRaw": false, "isFluid": false }
+]

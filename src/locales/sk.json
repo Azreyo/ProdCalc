@@ -33,5 +33,22 @@
     "label": "Téma",
     "light": "Svetlá",
     "dark": "Tmavá"
-  }
+  },
+  "items": {
+    "iron-ore": "Železná ruda",
+    "copper-ore": "Medená ruda",
+    "coal": "Uhlie",
+    "stone": "Kameň",
+    "water": "Voda",
+    "crude-oil": "Ropa",
+    "iron-plate": "Železná platňa",
+    "copper-plate": "Medená platňa",
+    "stone-brick": "Kamenná tehla",
+    "steel-plate": "Oceľová platňa",
+    "iron-gear-wheel": "Ozubené koleso",
+    "copper-cable": "Medený kábel",
+    "iron-stick": "Železná tyč",
+    "pipe": "Potrubie"
+  },
+  "recipes": {}
 }

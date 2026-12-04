@@ -1,0 +1,10 @@
+[
+  { "id": "iron-plate", "name": "Iron plate", "category": "intermediate", "time": 3.2, "ingredients": [{ "id": "iron-ore", "amount": 1 }], "products": [{ "id": "iron-plate", "amount": 1 }], "machineType": "furnace" },
+  { "id": "copper-plate", "name": "Copper plate", "category": "intermediate", "time": 3.2, "ingredients": [{ "id": "copper-ore", "amount": 1 }], "products": [{ "id": "copper-plate", "amount": 1 }], "machineType": "furnace" },
+  { "id": "stone-brick", "name": "Stone brick", "category": "intermediate", "time": 3.2, "ingredients": [{ "id": "stone", "amount": 2 }], "products": [{ "id": "stone-brick", "amount": 1 }], "machineType": "furnace" },
+  { "id": "steel-plate", "name": "Steel plate", "category": "intermediate", "time": 16, "ingredients": [{ "id": "iron-plate", "amount": 5 }], "products": [{ "id": "steel-plate", "amount": 1 }], "machineType": "furnace" },
+  { "id": "iron-gear-wheel", "name": "Iron gear wheel", "category": "intermediate", "time": 0.5, "ingredients": [{ "id": "iron-plate", "amount": 2 }], "products": [{ "id": "iron-gear-wheel", "amount": 1 }], "machineType": "assembler" },
+  { "id": "copper-cable", "name": "Copper cable", "category": "intermediate", "time": 0.5, "ingredients": [{ "id": "copper-plate", "amount": 1 }], "products": [{ "id": "copper-cable", "amount": 2 }], "machineType": "assembler" },
+  { "id": "iron-stick", "name": "Iron stick", "category": "intermediate", "time": 0.5, "ingredients": [{ "id": "iron-plate", "amount": 1 }], "products": [{ "id": "iron-stick", "amount": 2 }], "machineType": "assembler" },
+  { "id": "pipe", "name": "Pipe", "category": "intermediate", "time": 0.5, "ingredients": [{ "id": "iron-plate", "amount": 1 }], "products": [{ "id": "pipe", "amount": 1 }], "machineType": "assembler" }
+]
