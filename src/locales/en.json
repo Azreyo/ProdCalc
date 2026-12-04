@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "ProdCalc",
+    "tagline": "Production calculator for Factorio",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "mainNavigation": "Main navigation"
+  },
+  "nav": {
+    "home": "Home",
+    "calculator": "Calculator",
+    "catalog": "Recipe catalog",
+    "plans": "Saved plans",
+    "settings": "Settings"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "rename": "Rename",
+    "open": "Open",
+    "perMinute": "{value} / min",
+    "search": "Search",
+    "none": "None"
+  },
+  "language": {
+    "label": "Language",
+    "sk": "Slovenčina",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "ProdCalc",
+    "tagline": "Kalkulátor výroby pre Factorio",
+    "skipToContent": "Preskočiť na obsah",
+    "openMenu": "Otvoriť menu",
+    "mainNavigation": "Hlavná navigácia"
+  },
+  "nav": {
+    "home": "Domov",
+    "calculator": "Kalkulátor",
+    "catalog": "Katalóg receptov",
+    "plans": "Uložené plány",
+    "settings": "Nastavenia"
+  },
+  "common": {
+    "cancel": "Zrušiť",
+    "confirm": "Potvrdiť",
+    "save": "Uložiť",
+    "delete": "Zmazať",
+    "rename": "Premenovať",
+    "open": "Otvoriť",
+    "perMinute": "{value} / min",
+    "search": "Hľadať",
+    "none": "Žiadne"
+  },
+  "language": {
+    "label": "Jazyk",
+    "sk": "Slovenčina",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Téma",
+    "light": "Svetlá",
+    "dark": "Tmavá"
+  }
+}
